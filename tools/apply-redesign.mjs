@@ -327,19 +327,19 @@ ${cards}
         </div>
         <div style="flex:none;width:1px;height:180px;background:var(--border)"></div>
         <div style="flex:none;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
-          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">Me encontre também</div>
+          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">Me encontra também em</div>
           <div style="display:flex;gap:10px">
             <a href="${linkedinUrl}" target="_blank" rel="noreferrer" aria-label="LinkedIn" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">in</a>
             <a href="${behanceUrl}" target="_blank" rel="noreferrer" aria-label="Behance" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">Bē</a>
           </div>
-          <div class="portfolio-lang-switch" role="group" aria-label="Idioma" style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);border-radius:var(--radius-pill);padding:4px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
-            <button type="button" data-lang-choice="pt" style="border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-500);font-family:var(--font-sans);font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer">PT</button>
-            <button type="button" data-lang-choice="en" style="border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-500);font-family:var(--font-sans);font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer">EN</button>
+          <div class="portfolio-lang-switch" role="group" aria-label="Language" style="display:inline-flex;gap:3px;padding:4px;background:var(--color-surface);border:1px solid var(--border);border-radius:var(--radius-pill);box-shadow:var(--shadow-sm)">
+            <button type="button" data-lang-choice="pt" aria-pressed="true" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:0.04em;color:var(--color-on-primary);background:var(--color-primary);border:0;border-radius:var(--radius-pill);cursor:pointer;transition:all var(--dur-base) var(--ease-out)"><span aria-hidden="true" style="font-family:var(--font-sans)">🇧🇷</span>PT</button>
+            <button type="button" data-lang-choice="en" aria-pressed="false" style="display:inline-flex;align-items:center;gap:6px;padding:6px 13px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:0.04em;color:var(--text-muted);background:transparent;border:0;border-radius:var(--radius-pill);cursor:pointer;transition:all var(--dur-base) var(--ease-out)"><span aria-hidden="true" style="font-family:var(--font-sans)">🇺🇸</span>EN</button>
           </div>
         </div>
       </div>
       <div style="padding:18px 72px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-        <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">© 2026 Amanda Gomes.</div>
+        <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">© 2025 Amanda Gomes.</div>
       </div>
     </div>
   </footer>

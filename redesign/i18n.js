@@ -364,7 +364,7 @@
       const active = normalizeLang(button.dataset.langChoice) === lang;
       button.setAttribute("aria-pressed", String(active));
       button.style.background = active ? "var(--color-primary)" : "transparent";
-      button.style.color = active ? "#fff" : "var(--ink-500)";
+      button.style.color = active ? "var(--color-on-primary)" : "var(--text-muted)";
       button.style.boxShadow = active ? "var(--shadow-xs)" : "none";
     });
   }
