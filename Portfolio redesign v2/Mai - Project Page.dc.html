@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/fonts/fonts.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/animations.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/base.css">
+  <link rel="stylesheet" href="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/styles.css">
+  <script src="_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/_ds_bundle.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--color-bg); }
+  </style>
+</helmet>
+
+<div style="background:var(--color-bg);min-height:100vh;font-family:var(--font-sans)">
+
+  <!-- ── NAV ── -->
+  <header style="position:sticky;top:0;z-index:100;padding:16px var(--gutter)">
+    <nav style="display:flex;justify-content:center">{{ nav }}</nav>
+  </header>
+
+  <!-- ── HERO ── -->
+  <section style="position:relative;padding:0 var(--gutter) 80px;background:linear-gradient(140deg,#EAF0FF 0%,#F3F6FE 40%,#FDF4F0 100%);margin-top:-68px;padding-top:100px;min-height:88vh;display:flex;flex-direction:column;justify-content:center">
+    <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+      <div style="position:absolute;top:-120px;right:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 11%,transparent) 0%,transparent 65%)"></div>
+      <div style="position:absolute;bottom:-60px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 9%,transparent) 0%,transparent 65%)"></div>
+    </div>
+    <div style="max-width:var(--container);margin:0 auto;width:100%;position:relative">
+      <!-- sparkles -->
+      <x-import component-from-global-scope="DesignSystem_c55586.Sparkle" size="{{ 22 }}" color="var(--color-accent)" delay="{{ sp1 }}" style="position:absolute;top:-20px;right:180px" hint-size="22px,22px"></x-import>
+      <x-import component-from-global-scope="DesignSystem_c55586.Sparkle" size="{{ 14 }}" color="var(--color-primary)" delay="{{ sp2 }}" style="position:absolute;top:60px;left:40px" hint-size="14px,14px"></x-import>
+      <x-import component-from-global-scope="DesignSystem_c55586.Sparkle" size="{{ 17 }}" color="var(--color-accent)" delay="{{ sp3 }}" style="position:absolute;bottom:20px;right:60px" hint-size="17px,17px"></x-import>
+
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
+        <!-- breadcrumb -->
+        <div style="display:flex;align-items:center;gap:8px">
+          <a href="Portfolio Homepage.dc.html#projetos" style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);text-decoration:none;transition:color var(--dur-base)" style-hover="color:var(--color-primary)">projetos</a>
+          <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-200)">→</span>
+          <span style="font-family:var(--font-sans);font-size:13px;color:var(--color-accent);font-weight:600">Mai</span>
+        </div>
+        <!-- eyebrow -->
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent);margin:0">DESIGN CONVERSACIONAL</p>
+        <!-- title -->
+        <h1 style="font-family:var(--font-display);font-size:clamp(36px,5.5vw,68px);line-height:1.04;letter-spacing:-0.025em;color:var(--ink-900);margin:0;max-width:760px">
+          <em style="font-style:italic;color:var(--color-accent)">Mai,</em> do AprendiZAP Encceja
+        </h1>
+        <!-- tagline -->
+        <p style="font-family:var(--font-sans);font-size:clamp(15px,1.5vw,19px);color:var(--ink-500);line-height:1.65;max-width:580px;margin:0">Democratizando o acesso à educação para parceiros iFood através de uma experiência conversacional simples, humana e acessível.</p>
+        <!-- tag row -->
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:2px">
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">UX writing</span>
+          <span style="color:var(--color-accent);font-size:9px">✦</span>
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Chatbot design</span>
+          <span style="color:var(--color-accent);font-size:9px">✦</span>
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Educação</span>
+          <span style="color:var(--color-accent);font-size:9px">✦</span>
+          <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Impacto social</span>
+        </div>
+
+        <!-- meta cards -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:760px;margin-top:14px">
+          <div style="background:#fff;border:1px solid var(--ink-150);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+            <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Cliente</span>
+            <span style="font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900)">AprendiZAP</span>
+            <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Plataforma de estudos voltada a ampliar o acesso à educação para parceiros do iFood.</span>
+          </div>
+          <div style="background:#fff;border:1px solid var(--ink-150);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+            <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Ano do projeto</span>
+            <span style="font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900)">2024</span>
+            <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Projeto concebido para o contexto de pré-lançamento do assistente conversacional.</span>
+          </div>
+          <div style="background:#fff;border:1px solid var(--ink-150);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+            <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Objetivo</span>
+            <span style="font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900)">Conduzir a inscrição</span>
+            <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Orientar o usuário com uma jornada simples, acolhedora e clara até a lista de espera.</span>
+          </div>
+        </div><a href="#contexto" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--color-primary);color:#fff;text-decoration:none;box-shadow:var(--shadow-md);margin-top:8px;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(3px);box-shadow:var(--shadow-sm)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTEXTO ── -->
+  <section id="contexto" style="padding:var(--section-y) var(--gutter);background:#F3FAF7">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;gap:clamp(32px,5vw,72px);align-items:center" class="ds-reveal">
+      <!-- image left -->
+      <div style="flex:none;display:flex;align-items:center;justify-content:center;position:relative">
+        <div style="width:clamp(220px,24vw,300px)">
+          <img src="uploads/mai2.png" alt="Mai no WhatsApp — AprendiZAP Encceja" style="width:100%;height:auto;display:block;filter:drop-shadow(0 20px 40px rgba(0,0,0,.20))">
+        </div>
+      </div>
+      <!-- text right -->
+      <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">contexto</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Contexto do projeto.</h2>
+        <p style="font-family: var(--font-sans); font-size: clamp(14px,1.3vw,17px); color: var(--ink-500); line-height: 1.7; margin: 0"><span style="color: color(srgb 0.160784 0.290196 0.423529); font-family: Manrope, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, sans-serif; font-size: 16.8px; text-align: center; background-color: rgb(241, 250, 238)">Mai conecta entregadores e parceiros do iFood ao programa Meu Diploma do Ensino Médio, preparando-os para o Encceja por meio de uma jornada personalizada e acolhedora.</span></p>
+        <!-- challenge / solution -->
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+          <div style="background:#fff;border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--ink-150);box-shadow:0 1px 4px rgba(0,0,0,.04)">
+            <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-primary);font-weight:700;white-space:nowrap;padding-top:2px">Desafio</span>
+            <span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-600);line-height:1.6">Muitos profissionais parceiros não concluíram o ensino médio e enfrentam barreiras de tempo, acesso e informação para retomar os estudos.</span>
+          </div>
+          <div style="background:var(--color-primary);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start">
+            <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700;white-space:nowrap;padding-top:2px">Solução</span>
+            <span style="font-family:var(--font-sans);font-size:14px;color:rgba(255,255,255,.88);line-height:1.6">Um assistente conversacional que orienta a inscrição no programa, adaptando cada passo ao perfil e ao contexto de cada pessoa.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PERSONAS ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:#fff">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:36px">
+      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">personas</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Personas.</h2>
+        <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:52ch;margin:0">Três perfis orientaram as decisões de linguagem, fluxo e suporte ao longo da experiência.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="ds-reveal">
+
+        <!-- Marcos -->
+        <div style="background:var(--pastel-sky);border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:16px;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(43,58,130,.15);display:flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <p style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Marcos</p>
+            <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">28 ANOS · ENTREGADOR PARCEIRO IFOOD</p>
+          </div>
+          <div style="height:1px;background:rgba(43,58,130,.12)"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <p style="font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-700);margin:0">Contexto</p>
+            <p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-600);line-height:1.6;margin:0">Trabalha como entregador há 4 anos. Quer concluir o ensino médio para ter mais oportunidades, mas nunca soube como.</p>
+            <p style="font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-700);margin:0">Necessidades</p>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Falta de tempo para buscar oportunidades</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Desconhecimento de programas gratuitos</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Sensação de que "já passou da hora" de estudar</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carla -->
+        <div style="background:var(--pastel-mint);border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:16px;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(43,58,130,.12);display:flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <p style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Carla</p>
+            <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">35 ANOS · DONA DE RESTAURANTE</p>
+          </div>
+          <div style="height:1px;background:rgba(43,58,130,.10)"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <p style="font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-700);margin:0">Contexto</p>
+            <p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-600);line-height:1.6;margin:0">Assumiu o restaurante da família cedo e abandonou os estudos. Tem rotina intensa e pouco tempo para trâmites burocráticos.</p>
+            <p style="font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-700);margin:0">Necessidades</p>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Rotina intensa do negócio, pouco tempo livre</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Quer retomar os estudos e obter o certificado</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Dúvidas sobre validade e reconhecimento</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rafael -->
+        <div style="background:var(--pastel-peri);border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:16px;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="width:48px;height:48px;border-radius:50%;background:rgba(43,58,130,.12);display:flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.6" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:3px">
+            <p style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Rafael</p>
+            <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">32 anos · Usuário iniciante</p>
+          </div>
+          <div style="height:1px;background:rgba(43,58,130,.10)"></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <p style="font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-700);margin:0">Contexto</p>
+            <p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-600);line-height:1.6;margin:0">Chegou à Mai sem saber exatamente o que é o Encceja. Precisa de orientação clara e linguagem acessível em cada etapa.</p>
+            <p style="font-family:var(--font-sans);font-size:13px;font-weight:600;color:var(--ink-700);margin:0">Necessidades</p>
+            <div style="display:flex;flex-direction:column;gap:5px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Não sabe se tem direito aos benefícios</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Precisa de orientação sobre o programa</span></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-primary);font-size:13px;margin-top:1px;flex:none">◆</span><span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.5">Tem dúvidas sobre elegibilidade</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── METODOLOGIA ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:linear-gradient(140deg,#F6F8FE 0%,#FBF9FD 50%,#FDF4F0 100%)">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:36px">
+      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">metodologia</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Etapas do projeto.</h2>
+        <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:52ch;margin:0">Um processo em três frentes para entender o contexto, organizar a experiência e escrever a conversa com clareza.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="ds-reveal">
+
+        <div style="background:#fff;border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="width:44px;height:44px;border-radius:12px;background:#EAF0FF;display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:22px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Pesquisa</h3>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Análise do público e do cenário de uso</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Benchmarks e análise de fluxos conversacionais</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Mapeamento de jornadas e requisitos</span></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="width:44px;height:44px;border-radius:12px;background:#FFF0EB;display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 9h6M9 13h4"></path></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:22px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Estrutura</h3>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Organização dos fluxos, diagramas e caminhos</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Definição das transições e ramificações</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Pontuação de falhas e estados de erro em cada passo</span></div>
+          </div>
+        </div>
+
+        <div style="background:#fff;border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:16px;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="width:44px;height:44px;border-radius:12px;background:#EAF0FF;display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.7" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:22px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Conversa</h3>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Escrita das mensagens diretas adaptadas a cada passo</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Mensagens de erro e recuperação de abandono</span></div>
+            <div style="display:flex;gap:8px;align-items:flex-start"><span style="color:var(--color-accent);font-size:12px;flex:none;margin-top:3px">◆</span><span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.55">Ajuste fino de tom de voz</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FUNCIONALIDADES ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:36px">
+      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">core conversa · game</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Funcionalidades.</h2>
+        <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:52ch;margin:0">Recursos desenhados para guiar a entrada, validar informações e concluir a inscrição.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="ds-reveal">
+
+        <div style="background:#fff;border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="width:44px;height:44px;border-radius:12px;background:#FFF0EB;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12h8M12 8v8"></path><circle cx="12" cy="12" r="9"></circle></svg></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-300)">01</span></div>
+          <h3 style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Entrada guiada</h3>
+          <p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.65;margin:0">Apresentação ao assistente e ao fluxo pelo primeiro passo, acolhendo o usuário e explicando o que vai acontecer.</p>
+        </div>
+
+        <div style="background:#fff;border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="width:44px;height:44px;border-radius:12px;background:#EAF0FF;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 12 2 2 4-4"></path><circle cx="12" cy="12" r="9"></circle></svg></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-300)">02</span></div>
+          <h3 style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Validação</h3>
+          <p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.65;margin:0">Perguntas objetivas para confirmar dados e engajar o usuário na conversa, com mensagens que mantêm o ritmo da jornada.</p>
+        </div>
+
+        <div style="background:#fff;border-radius:var(--radius-xl);padding:32px;display:flex;flex-direction:column;gap:14px;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-4px);box-shadow:var(--shadow-lg)">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="width:44px;height:44px;border-radius:12px;background:#EEF8F2;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DAB6D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V4s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22v-7"></path></svg></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-300)">03</span></div>
+          <h3 style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Confirmação final</h3>
+          <p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.65;margin:0">Fechamento da inscrição com uma mensagem final que celebra o momento e reforça o próximo passo do usuário.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JORNADAS (interactive, Option C) ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:#fff">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:36px">
+      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">fluxogramas</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Jornadas principais.</h2>
+        <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:52ch;margin:0">Três jornadas desenhadas para entender como cada usuário chega e conduzir a conversa com clareza até a inscrição.</p>
+      </div>
+      <div class="ds-reveal">{{ jornadasSection }}</div>
+    </div>
+  </section>
+
+  <!-- ── ESCOPO ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;gap:clamp(40px,6vw,80px);align-items:flex-start;flex-wrap:wrap" class="ds-reveal">
+      <!-- left -->
+      <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:16px">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">tarefas</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);line-height:1.04;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Escopo da<br>minha atuação.</h2>
+        <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-500);line-height:1.7;max-width:40ch;margin:0">O trabalho concentrou-se na estruturação da jornada inicial, na definição dos fluxos principais e na escrita das mensagens essenciais da experiência.</p>
+      </div>
+      <!-- right: scope index -->
+      <div style="flex:1;min-width:320px;display:flex;flex-direction:column">
+        <div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--ink-150)">
+          <span style="font-family:var(--font-mono);font-size:14px;color:var(--color-accent);flex:none;padding-top:4px">01</span>
+          <div><h3 style="font-family:var(--font-display);font-size:clamp(20px,1.9vw,23px);font-weight:400;color:var(--ink-900);margin:0 0 6px;letter-spacing:-0.01em">Estrutura do fluxo</h3><p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.6;margin:0">Definição da jornada inicial, etapas principais e saídas possíveis para cada cenário.</p></div>
+        </div>
+        <div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--ink-150)">
+          <span style="font-family:var(--font-mono);font-size:14px;color:var(--color-accent);flex:none;padding-top:4px">02</span>
+          <div><h3 style="font-family:var(--font-display);font-size:clamp(20px,1.9vw,23px);font-weight:400;color:var(--ink-900);margin:0 0 6px;letter-spacing:-0.01em">UX writing</h3><p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.6;margin:0">Redação das mensagens com a persona da Mai para confirmar e conduzir a jornada.</p></div>
+        </div>
+        <div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid var(--ink-150);border-bottom:1px solid var(--ink-150)">
+          <span style="font-family:var(--font-mono);font-size:14px;color:var(--color-accent);flex:none;padding-top:4px">03</span>
+          <div><h3 style="font-family:var(--font-display);font-size:clamp(20px,1.9vw,23px);font-weight:400;color:var(--ink-900);margin:0 0 6px;letter-spacing:-0.01em">Entrega funcional</h3><p style="font-family:var(--font-sans);font-size:14px;color:var(--ink-500);line-height:1.6;margin:0">Material preparado para seguir em evolução com o time do AprendiZAP.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EVOLUÇÃO ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:linear-gradient(140deg,#EAF0FF 0%,#F3F6FE 45%,#FDF4F0 100%);position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;pointer-events:none">
+      <div style="position:absolute;top:-80px;right:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 10%,transparent),transparent 65%)"></div>
+      <div style="position:absolute;bottom:-60px;left:-40px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 8%,transparent),transparent 65%)"></div>
+    </div>
+    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;position:relative" class="ds-reveal">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">avaliação</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Evolução do projeto.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-500);line-height:1.7;max-width:56ch;margin:0">Depois da entrega inicial, a experiência continuou evoluindo com o time do AprendiZAP, incorporando as necessidades pós lançamento e fazendo melhorias na Mai.</p>
+    </div>
+  </section>
+
+  <!-- ── CONTINUE EXPLORANDO ── -->
+  <section style="padding:var(--section-y) var(--gutter);background:var(--color-bg)">
+    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent);margin:0">continue explorando</p>
+          <h2 style="font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);line-height:1.08;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Outros projetos.</h2>
+        </div>
+        <a href="Portfolio Homepage.dc.html#projetos" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--color-primary);text-decoration:none;transition:gap var(--dur-base)" style-hover="gap:12px">
+          Ver todos os projetos
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+        </a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+        <a href="Portfolio Homepage.dc.html#projetos" style="text-decoration:none;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--color-bg);padding:28px 30px;display:flex;flex-direction:column;gap:12px;transition:border-color var(--dur-base),transform var(--dur-base),box-shadow var(--dur-base)" style-hover="border-color:var(--border-strong);transform:translateY(-3px);box-shadow:var(--shadow-md)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Design conversacional</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.12;letter-spacing:-0.02em;color:var(--text-strong);margin:0">Marty</h3>
+          <p style="font-family:var(--font-sans);font-size:14px;color:var(--text-muted);line-height:1.6;margin:0">Assistente virtual para a Campus Party Nordeste 2024 criado para WhatsApp.</p>
+        </a>
+        <a href="Portfolio Homepage.dc.html#projetos" style="text-decoration:none;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--color-bg);padding:28px 30px;display:flex;flex-direction:column;gap:12px;transition:border-color var(--dur-base),transform var(--dur-base),box-shadow var(--dur-base)" style-hover="border-color:var(--border-strong);transform:translateY(-3px);box-shadow:var(--shadow-md)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Produto digital</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+          </div>
+          <h3 style="font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.12;letter-spacing:-0.02em;color:var(--text-strong);margin:0">Ecotracker</h3>
+          <p style="font-family:var(--font-sans);font-size:14px;color:var(--text-muted);line-height:1.6;margin:0">App de gestão energética que transforma decisões complexas em escolhas simples.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER / CONTATO ── -->
+  <footer id="contato" style="padding:var(--section-y) var(--gutter);background:var(--color-bg);position:relative;z-index:2">
+    <div style="max-width:var(--container);margin:0 auto;border-radius:var(--radius-2xl);overflow:hidden;border:1px solid var(--border)">
+      <div style="padding:64px 72px;display:flex;gap:80px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:20px">
+          <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent)">contato</div>
+          <div style="font-family:var(--font-display);font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-0.022em;color:var(--text-strong)">Tem um problema que vale resolver?</div>
+          <p style="font-family:var(--font-sans);font-size:var(--text-base);line-height:1.6;color:var(--text-muted);margin:0;max-width:40ch">Esse é o meu tipo favorito. Me conta.</p>
+          <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="Portfolio Homepage.dc.html#contato" hint-size="auto,52px">Enviar email</x-import>
+        </div>
+        <div style="flex:none;width:1px;height:180px;background:var(--border)"></div>
+        <div style="flex:none;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">Me encontra também em</div>
+          <div style="display:flex;gap:10px">
+            <a href="#" aria-label="LinkedIn" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">in</a>
+            <a href="#" aria-label="Behance" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">Bē</a>
+          </div>
+          <x-import component-from-global-scope="DesignSystem_c55586.LangSwitch" value="{{ lang }}" on-change="{{ setLang }}" hint-size="auto,44px">
+          </x-import>
+        </div>
+      </div>
+      <div style="padding:18px 72px;border-top:1px solid var(--border);display:flex;justify-content:flex-start;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">© 2025 Amanda Gomes.</div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: 'pt' };
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const s = window.scrollY > 60;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } }),
+      { threshold: 0.06 }
+    );
+    document.querySelectorAll('.ds-reveal').forEach(el => obs.observe(el));
+    this._obs = obs;
+  }
+
+  componentWillUnmount() {
+    if (this._obs) this._obs.disconnect();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+
+  renderVals() {
+    const h = React.createElement;
+
+    // tiny *bold* / _italic_ formatter for the chat copy
+    const fmt = (text) => {
+      if (!text) return text;
+      const parts = []; const re = /(\*[^*]+\*|_[^_]+_)/g;
+      let last = 0, m, key = 0;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) parts.push(text.slice(last, m.index));
+        const tok = m[0];
+        if (tok[0] === '*') parts.push(h('strong', { key: key++, style: { fontWeight: 700 } }, tok.slice(1, -1)));
+        else parts.push(h('em', { key: key++, style: { fontStyle: 'italic' } }, tok.slice(1, -1)));
+        last = re.lastIndex;
+      }
+      if (last < text.length) parts.push(text.slice(last));
+      return parts;
+    };
+
+    const JOURNEYS = {
+      entregadores: {
+        id: 'entregadores', label: 'Entregadores',
+        desc: 'O entregador parceiro confirma o vínculo e escolhe como estudar: simulados ou tutoria por IA.',
+        color: '#2B3A82', lightBg: '#EAF0FF',
+        steps: [
+          { n: 1, name: 'Saudação & onboarding', tag: 'ONBOARDING',
+            sent: 'Oi, eu sou a *Mai*, a assistente virtual do AprendiZAP! 😊 Eu vou te ajudar a *estudar para a prova do Encceja*. Aqui no WhatsApp, você pode fazer _simulados_ e receber _Tutorias por Inteligência Artificial_ 📖',
+            recv: 'Faço entregas pelo iFood e quero terminar meu ensino médio!' },
+          { n: 2, name: 'Privacidade', tag: 'CONSENTIMENTO',
+            sent: 'Para continuar, você precisa concordar com a nossa política de privacidade. Você concorda com nossa *política de privacidade*?',
+            options: ['Sim', 'Não'], choice: 'Sim',
+            note: 'Se a resposta for "Não", a Mai reforça a importância e reenvia a pergunta — ninguém avança sem consentir.' },
+          { n: 3, name: 'Ensino médio', tag: 'PERFIL',
+            sent: 'Para começar, gostaria de confirmar algumas informações com você ✍️ Você já concluiu o ensino médio?',
+            options: ['Sim', 'Não'], choice: 'Não' },
+          { n: 4, name: 'Confirmação de vínculo', tag: 'VÍNCULO',
+            sent: 'Você é um(a) entregador(a) parceiro(a) do iFood? 🛵',
+            options: ['Sim', 'Não'], choice: 'Sim' },
+          { n: 5, name: 'Registro & escolha', tag: 'RAMIFICAÇÃO',
+            sent: 'Ok, já anotei tudo aqui ✍️ Para impulsionar seus estudos, você pode *fazer simulados* — 20 questões de múltipla escolha, 5 de cada eixo do Encceja — ou *fazer a tutoria por inteligência artificial* e tirar dúvidas sobre as matérias. O que você deseja fazer agora?',
+            branch: true },
+        ],
+        branch: {
+          prompt: 'A partir daqui o entregador escolhe como quer estudar. Toque para ver cada caminho.',
+          options: [
+            { id: 'simulado', label: 'Fazer simulado', color: '#2B3A82', lightBg: '#EAF0FF' },
+            { id: 'tutoria', label: 'Tutoria por IA', color: '#F26430', lightBg: '#FFF0EB' },
+          ],
+          paths: {
+            simulado: [
+              { n: 6, name: 'Antes de começar', tag: 'SIMULADO', sent: 'Ok! Antes de começar: se tiver dúvidas durante o simulado, é só clicar em *"Preciso de ajuda"* que eu te explico o conteúdo da questão. Vamos começar o *simulado* 😊', recv: null },
+              { n: 7, name: 'Questão', tag: 'QUESTÃO 1/20', sent: '*Questão 1/20:* (pergunta do simulado). Escolha uma alternativa — ou toque em "Preciso de ajuda".', options: ['Letra A', 'Letra B', 'Letra C', 'Letra D', 'Preciso de ajuda'], choice: 'Letra B', note: '"Preciso de ajuda" abre a explicação do conteúdo sem tirar a pessoa de dentro do simulado.' },
+              { n: 8, name: 'Feedback', tag: 'CORREÇÃO', sent: '(Feedback de *acerto* ou *erro* com a explicação do conteúdo da questão.) Vamos para a próxima questão.', options: ['Continuar'], choice: 'Continuar' },
+              { n: 9, name: 'Resultado', tag: 'DESFECHO', sent: 'Parabéns, você concluiu o seu simulado! 🎉 Você acertou XX das 20 questões. Lembrando que *é importante praticar para alcançar seus objetivos*. O que deseja fazer agora?', options: ['Fazer novo simulado', 'Fazer tutoria'], choice: 'Fazer novo simulado' },
+            ],
+            tutoria: [
+              { n: 6, name: 'Como usar', tag: 'TUTORIA', sent: 'Para fazer a *Tutoria* por *Inteligência Artificial*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_ 📖. Por exemplo: _"Mai, me explique o ciclo da água."_', recv: 'Como calculo o MMC de frações?' },
+              { n: 7, name: 'Resposta da IA', tag: 'RESPOSTA', sent: 'Certo, estou _revisando o conteúdo_ e já te respondo 📖', recv: null },
+              { n: 8, name: 'Convite ao simulado', tag: 'DESFECHO', sent: 'Para testar seus conhecimentos sobre esse assunto, você pode fazer um *simulado* ✍️ Se ainda tiver dúvidas, é só me *enviar outra pergunta* aqui no chat.', options: ['Fazer simulado'], choice: 'Fazer simulado' },
+            ],
+          }
+        }
+      },
+      restaurantes: {
+        id: 'restaurantes', label: 'Restaurantes',
+        desc: 'O dono ou funcionário confirma se a loja está no iFood; havendo CNPJ, a Mai valida antes de seguir para os estudos.',
+        color: '#F26430', lightBg: '#FFF0EB',
+        steps: [
+          { n: 1, name: 'Saudação & onboarding', tag: 'ONBOARDING',
+            sent: 'Oi, eu sou a *Mai*, a assistente virtual do AprendiZAP! 😊 Eu vou te ajudar a *estudar para a prova do Encceja*. Aqui no WhatsApp, você pode fazer _simulados_ e receber _Tutorias por Inteligência Artificial_ 📖',
+            recv: 'Minha loja está no iFood e quero terminar meu ensino médio!' },
+          { n: 2, name: 'Privacidade', tag: 'CONSENTIMENTO',
+            sent: 'Para continuar, você precisa concordar com a nossa política de privacidade. Você concorda com nossa *política de privacidade*?',
+            options: ['Sim', 'Não'], choice: 'Sim',
+            note: 'Se a resposta for "Não", a Mai reforça a importância e reenvia a pergunta — ninguém avança sem consentir.' },
+          { n: 3, name: 'Ensino médio', tag: 'PERFIL',
+            sent: 'Para começar, gostaria de confirmar algumas informações com você ✍️ Você já concluiu o ensino médio?',
+            options: ['Sim', 'Não'], choice: 'Sim' },
+          { n: 4, name: 'Loja no iFood?', tag: 'RAMIFICAÇÃO',
+            sent: 'A *sua loja* ou a *loja em que você trabalha* está no *iFood*? 🏪',
+            branch: true },
+        ],
+        branch: {
+          prompt: 'O caminho muda conforme a loja estar (ou não) no iFood. Toque para explorar cada um.',
+          options: [
+            { id: 'comloja', label: 'Sim, está no iFood', color: '#F26430', lightBg: '#FFF0EB' },
+            { id: 'semloja', label: 'Não está no iFood', color: '#3DAB6D', lightBg: '#EEF8F2' },
+          ],
+          paths: {
+            comloja: [
+              { n: 5, name: 'Coleta do CNPJ', tag: 'COLETA', sent: 'Qual é o *CNPJ* da loja? _O CNPJ tem 14 números e segue o padrão XX.XXX.XXX/0001-XX._', recv: '12.345.678/0001-90' },
+              { n: 6, name: 'CNPJ não encontrado', tag: 'ERRO ACOLHEDOR', sent: 'Não consegui encontrar esse CNPJ que você digitou. Você sabe o *CNPJ* da loja?', options: ['Sim', 'Não'], choice: 'Não', note: '"Sim" reenvia a pergunta do CNPJ. "Não" não trava a pessoa: ela segue para os estudos mesmo assim.' },
+              { n: 7, name: 'Registro & oferta', tag: 'TUTORIA', sent: 'Ok, já anotei tudo aqui ✍️ Os *simulados estarão disponíveis a partir do dia 31 de Março* 📅 Enquanto isso, você gostaria de testar a nossa *Tutoria* por *Inteligência Artificial*?', options: ['Sim', 'Não'], choice: 'Sim' },
+              { n: 8, name: 'Resposta da IA', tag: 'DESFECHO', sent: 'Para fazer a *Tutoria*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_ 📖', recv: 'Como calculo o MMC de frações?' },
+            ],
+            semloja: [
+              { n: 5, name: 'Registro & oferta', tag: 'TUTORIA', sent: 'Ok, já anotei tudo aqui ✍️ Os *simulados estarão disponíveis a partir do dia 31 de Março* 📅 Enquanto isso, você gostaria de testar a nossa *Tutoria* por *Inteligência Artificial*?', options: ['Sim', 'Não'], choice: 'Sim' },
+              { n: 6, name: 'Como usar', tag: 'INSTRUÇÃO', sent: 'Para fazer a *Tutoria*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_ 📖 Por exemplo: _"Mai, me explique o ciclo da água."_', recv: 'Como calculo o MMC de frações?' },
+              { n: 7, name: 'Resposta da IA', tag: 'DESFECHO', sent: 'Certo, estou _revisando o conteúdo_ e já te respondo 📖', recv: null },
+            ],
+          }
+        }
+      },
+      semlink: {
+        id: 'semlink', label: 'Sem link de origem',
+        desc: 'Quem chega sem link não fica sem caminho: a Mai descobre o vínculo na própria conversa e conduz cada perfil até a Tutoria.',
+        color: '#3DAB6D', lightBg: '#EEF8F2',
+        steps: [
+          { n: 1, name: 'Saudação & onboarding', tag: 'ONBOARDING',
+            sent: 'Oi, eu sou a *Mai*, a assistente virtual do AprendiZAP! 😊 Eu vou te ajudar a *estudar para a prova do Encceja*. Aqui no WhatsApp, você pode fazer _simulados_ e receber _Tutorias por Inteligência Artificial_ 📖',
+            recv: null },
+          { n: 2, name: 'Privacidade', tag: 'CONSENTIMENTO',
+            sent: 'Para continuar, você precisa concordar com a nossa política de privacidade. Você concorda com nossa *política de privacidade*?',
+            options: ['Sim', 'Não'], choice: 'Sim',
+            note: 'Se a resposta for "Não", a Mai reforça a importância e reenvia a pergunta — ninguém avança sem consentir.' },
+          { n: 3, name: 'Ensino médio', tag: 'PERFIL',
+            sent: 'Para começar, gostaria de confirmar algumas informações com você ✍️ Você já concluiu o ensino médio?',
+            options: ['Sim', 'Não'], choice: 'Não' },
+          { n: 4, name: 'Tipo de parceria', tag: 'RAMIFICAÇÃO',
+            sent: 'Existe uma *parceria entre o iFood e o AprendiZAP* para te ajudar a estudar. Pessoas *parceiras do iFood* têm *benefícios exclusivos* no "Meu Diploma do Ensino Médio". Você possui alguma *parceria com o iFood*?',
+            branch: true },
+        ],
+        branch: {
+          prompt: 'A conversa segue por um caminho diferente conforme o vínculo. Toque para explorar cada um.',
+          options: [
+            { id: 'entregador', label: 'Sou entregador(a)', color: '#2B3A82', lightBg: '#EAF0FF' },
+            { id: 'loja', label: 'Minha loja está no iFood', color: '#F26430', lightBg: '#FFF0EB' },
+            { id: 'sem', label: 'Não tenho parceria', color: '#3DAB6D', lightBg: '#EEF8F2' },
+          ],
+          paths: {
+            entregador: [
+              { n: 5, name: 'Registro', tag: 'ANOTADO', sent: 'Ok, já anotei tudo aqui ✍️', recv: null },
+              { n: 6, name: 'Oferta da Tutoria', tag: 'TUTORIA', sent: 'Os *simulados estarão disponíveis a partir do dia 31 de Março* 📅 Enquanto isso, você pode testar a nossa *Tutoria* por *Inteligência Artificial*. Você gostaria de testar?', options: ['Sim', 'Não'], choice: 'Sim' },
+              { n: 7, name: 'Como usar', tag: 'INSTRUÇÃO', sent: 'Para fazer a *Tutoria*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_. Por exemplo: _"Mai, me explique o ciclo da água."_', recv: 'Como calculo o MMC de frações?' },
+              { n: 8, name: 'Resposta da IA', tag: 'DESFECHO', sent: 'Certo, estou _revisando o conteúdo_ e já te respondo 📖', recv: null },
+            ],
+            loja: [
+              { n: 5, name: 'Coleta do CNPJ', tag: 'COLETA', sent: 'Qual é o *CNPJ* da loja? _O CNPJ tem 14 números e segue o padrão XX.XXX.XXX/0001-XX._', recv: '12.345.678/0001-90' },
+              { n: 6, name: 'CNPJ não encontrado', tag: 'ERRO ACOLHEDOR', sent: 'Não consegui encontrar esse CNPJ que você digitou. Você sabe o *CNPJ* da loja?', options: ['Sim', 'Não'], choice: 'Não', note: '"Sim" reenvia a pergunta do CNPJ. "Não" não trava a pessoa: ela segue para a Tutoria mesmo assim.' },
+              { n: 7, name: 'Segue para a Tutoria', tag: 'DESFECHO', sent: 'Sem problema! Enquanto isso, você já pode testar a nossa *Tutoria* por *Inteligência Artificial* e começar a se preparar 📖', recv: null },
+            ],
+            sem: [
+              { n: 5, name: 'Registro', tag: 'ANOTADO', sent: 'Ok, já anotei tudo aqui ✍️ Mesmo sem parceria, você pode participar e estudar com a gente.', recv: null },
+              { n: 6, name: 'Oferta da Tutoria', tag: 'DESFECHO', sent: 'Você pode testar a nossa *Tutoria* por *Inteligência Artificial* agora mesmo: basta me *enviar uma pergunta* sobre o que você quer aprender 📖', recv: null },
+            ],
+          }
+        }
+      },
+    };
+
+    const keys = ['entregadores', 'restaurantes', 'semlink'];
+    const activeJ = JOURNEYS[this.state.activeJourney];
+
+    // ── Journey card selector ──
+    const selector = h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '16px' } },
+      keys.map((k, idx) => {
+        const j = JOURNEYS[k];
+        const active = k === this.state.activeJourney;
+        return h('button', {
+          key: k, onClick: () => this.setState({ activeJourney: k }),
+          style: {
+            background: active ? j.color : '#fff',
+            border: `2px solid ${active ? j.color : 'var(--ink-150)'}`,
+            borderRadius: '20px', padding: '24px 28px',
+            cursor: 'pointer', textAlign: 'left',
+            transition: 'all 0.2s ease', display: 'flex', flexDirection: 'column', gap: '8px',
+            boxShadow: active ? `0 8px 28px ${j.color}35` : '0 1px 4px rgba(0,0,0,.05)',
+          }
+        },
+          h('span', { style: { fontFamily: 'Space Mono, monospace', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.14em', color: active ? 'rgba(255,255,255,.5)' : 'var(--ink-400)' } }, `Fluxo 0${idx + 1}`),
+          h('span', { style: { fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(18px,1.8vw,24px)', fontWeight: '400', letterSpacing: '-0.015em', lineHeight: '1.1', color: active ? '#fff' : 'var(--ink-900)', display: 'block' } }, j.label),
+          h('span', { style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '13px', color: active ? 'rgba(255,255,255,.68)' : 'var(--ink-400)', lineHeight: '1.55', marginTop: '4px', display: 'block' } }, j.desc),
+          h('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '6px' } },
+            j.steps.map(s => h('span', { key: s.n, style: { fontFamily: 'Space Mono, monospace', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.08em', color: active ? 'rgba(255,255,255,.72)' : j.color, background: active ? 'rgba(255,255,255,.14)' : j.lightBg, borderRadius: '50px', padding: '3px 10px' } }, s.tag))
+          )
+        );
+      })
+    );
+
+    // ── Vertical timeline (supports a branching journey) ──
+    const branchInfo = activeJ.branch || null;
+    const rawBranch = this.state.activeBranch;
+    const branchOpt = branchInfo ? (branchInfo.options.find(o => o.id === rawBranch) || branchInfo.options[0]) : null;
+    const activeBranch = branchOpt ? branchOpt.id : rawBranch;
+    const branchColor = branchOpt ? branchOpt.color : activeJ.color;
+    const branchLightBg = branchOpt ? branchOpt.lightBg : activeJ.lightBg;
+
+    const rows = activeJ.steps.map(s => ({ s, color: activeJ.color, lightBg: activeJ.lightBg }));
+    if (branchInfo && branchInfo.paths[activeBranch]) branchInfo.paths[activeBranch].forEach(s => rows.push({ s, color: branchColor, lightBg: branchLightBg }));
+
+    const renderStep = (row, isLast) => {
+      const s = row.s, c = row.color, lb = row.lightBg;
+      return h('div', { key: `${this.state.activeJourney}-${activeBranch}-${s.n}`, style: { position: 'relative', paddingBottom: isLast ? '0' : '20px' } },
+        h('div', { style: { position: 'absolute', left: '-56px', top: '6px', width: '38px', height: '38px', borderRadius: '50%', background: c, border: '3px solid #fff', boxShadow: `0 0 0 3px ${lb}`, display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1 } },
+          h('span', { style: { fontFamily: 'Space Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' } }, s.n)
+        ),
+        h('div', { style: { background: '#fff', border: '1px solid var(--ink-150)', borderRadius: '16px', padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: '14px', boxShadow: '0 1px 6px rgba(0,0,0,.05)' } },
+          h('div', { style: { display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' } },
+            h('h3', { style: { fontFamily: 'DM Serif Display, serif', fontSize: '20px', fontWeight: '400', letterSpacing: '-0.01em', color: 'var(--ink-900)', margin: '0' } }, s.name),
+            h('span', { style: { fontFamily: 'Space Mono, monospace', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.1em', color: c, background: lb, borderRadius: '50px', padding: '4px 12px' } }, s.tag)
+          ),
+          h('div', { style: { height: '1px', background: 'var(--ink-100)' } }),
+          h('div', { style: { display: 'flex', gap: '10px', alignItems: 'flex-start' } },
+            h('div', { style: { width: '32px', height: '32px', borderRadius: '50%', background: c, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' } },
+              h('span', { style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '11px', fontWeight: '700', color: '#fff' } }, 'M')
+            ),
+            h('div', { style: { background: 'var(--ink-50)', borderRadius: '10px 10px 10px 2px', padding: '12px 16px', flex: 1, maxWidth: '82%' } },
+              h('p', { style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '15px', color: 'var(--ink-700)', lineHeight: '1.65', margin: '0' } }, fmt(s.sent))
+            )
+          ),
+          (s.options && !s.branch) ? h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap', paddingLeft: '42px' } },
+            s.options.map(opt => {
+              const picked = opt === s.choice;
+              return h('span', { key: opt, style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '13px', fontWeight: picked ? '700' : '500', color: picked ? '#fff' : c, background: picked ? c : '#fff', border: `1.5px solid ${c}`, borderRadius: '50px', padding: '6px 16px' } }, opt);
+            })
+          ) : null,
+          s.branch ? h('div', { style: { display: 'flex', flexDirection: 'column', gap: '10px', paddingLeft: '42px' } },
+            h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
+              branchInfo.options.map(o => {
+                const on = o.id === activeBranch;
+                return h('button', { key: o.id, onClick: () => this.setState({ activeBranch: o.id }),
+                  style: { cursor: 'pointer', fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '13px', fontWeight: on ? '700' : '500', color: on ? '#fff' : o.color, background: on ? o.color : '#fff', border: `1.5px solid ${o.color}`, borderRadius: '50px', padding: '7px 16px', transition: 'all 0.18s', boxShadow: on ? `0 4px 14px ${o.color}38` : 'none' } }, o.label);
+              })
+            ),
+            h('p', { style: { fontFamily: 'Space Mono, monospace', fontSize: '10px', letterSpacing: '0.04em', color: 'var(--ink-400)', margin: '0', lineHeight: '1.5' } }, branchInfo.prompt)
+          ) : null,
+          s.recv ? h('div', { style: { display: 'flex', justifyContent: 'flex-end' } },
+            h('div', { style: { background: '#DCF8C6', borderRadius: '10px 10px 2px 10px', padding: '12px 16px', maxWidth: '68%' } },
+              h('p', { style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '15px', color: 'var(--ink-700)', lineHeight: '1.65', margin: '0' } }, fmt(s.recv))
+            )
+          ) : null,
+          s.note ? h('div', { style: { display: 'flex', gap: '8px', alignItems: 'flex-start', background: lb, borderRadius: '10px', padding: '10px 14px' } },
+            h('span', { style: { color: c, fontSize: '12px', flexShrink: 0, marginTop: '1px' } }, '✦'),
+            h('p', { style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '12.5px', color: 'var(--ink-600)', lineHeight: '1.55', margin: '0', fontStyle: 'italic' } }, s.note)
+          ) : null
+        )
+      );
+    };
+
+    const timeline = h('div', { style: { maxWidth: '820px', margin: '0 auto', position: 'relative', paddingLeft: '56px' } },
+      h('div', { style: { position: 'absolute', left: '18px', top: '18px', bottom: '18px', width: '2px', background: `linear-gradient(to bottom, ${activeJ.color}, ${branchLightBg})`, borderRadius: '2px' } }),
+      h('div', { style: { display: 'flex', flexDirection: 'column' } },
+        rows.map((row, i) => renderStep(row, i === rows.length - 1))
+      )
+    );
+
+    const jornadasSection = h('div', { style: { display: 'flex', flexDirection: 'column', gap: '32px' } }, selector, timeline);
+
+    const scrolled = this.state.scrolled;
+    const navWrapStyle = scrolled ? {
+      display: 'flex', gap: '2px', alignItems: 'center',
+      background: 'color-mix(in srgb, var(--color-surface) 82%, transparent)',
+      backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
+      border: '1px solid var(--border)', borderRadius: 'var(--radius-pill)',
+      padding: '6px', boxShadow: 'var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.5)',
+    } : { display: 'flex', gap: '2px', alignItems: 'center' };
+
+    const NAV_ITEMS = [
+      { key: 'home',       label: 'home',        href: 'Portfolio Homepage.dc.html' },
+      { key: 'projetos',   label: 'projetos',    href: 'Portfolio Homepage.dc.html#projetos' },
+      { key: 'publicacoes',label: 'publicações', href: 'Portfolio Homepage.dc.html#publicacoes' },
+      { key: 'sobre',      label: 'sobre',       href: 'Portfolio Homepage.dc.html#sobre' },
+      { key: 'contato',    label: 'contato',     href: 'Portfolio Homepage.dc.html#contato' },
+    ];
+
+    const sparkle = (color) => h('svg', { width: '6', height: '6', viewBox: '0 0 24 24', fill: color, style: { display: 'block', flexShrink: 0 } },
+      h('path', { d: 'M12 0c.9 6.4 4.6 10.1 12 12-7.4 1.9-11.1 5.6-12 12-.9-6.4-4.6-10.1-12-12C7.4 10.1 11.1 6.4 12 0Z' })
+    );
+
+    const nav = h('div', { style: navWrapStyle },
+      NAV_ITEMS.map(item => {
+        const active = item.key === this.state.activeNav;
+        return h('a', {
+          key: item.key,
+          href: item.href,
+          onClick: () => this.setState({ activeNav: item.key }),
+          style: {
+            padding: '8px 14px',
+            fontFamily: 'var(--font-sans)',
+            fontSize: '14px',
+            fontWeight: active ? '700' : '400',
+            color: active ? 'var(--color-primary)' : 'var(--ink-500)',
+            textDecoration: 'none',
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            whiteSpace: 'nowrap',
+            transition: 'color var(--dur-base)',
+          }
+        },
+          sparkle(active ? 'var(--color-accent)' : 'transparent'),
+          item.label,
+          sparkle(active ? 'var(--color-accent)' : 'transparent'),
+        );
+      })
+    );
+
+    return {
+      nav,
+      jornadasSection,
+      lang: this.state.lang,
+      setLang: (id) => this.setState({ lang: id }),
+      sp1: 0, sp2: 1.1, sp3: 0.6,
+    };
+  }
+}
+
+</script>
+</body>
+</html>

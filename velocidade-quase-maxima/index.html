@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocidade Quase Maxima | Amanda Gomes</title>
+<meta name="description" content="Case Velocidade Quase Maxima, web app para campeonato amador de kart.">
+<link rel="icon" href="../redesign/uploads/amandaprofile2.webp">
+<script src="../redesign/support.js"></script>
+<script src="../redesign/menu-scroll.js?v=20260804-redesign-commit" defer></script>
+<template id="__bundler_thumbnail" data-bg-color="#FBFCFE">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#FBFCFE"/>
+    <!-- nav bar -->
+    <rect x="400" y="32" width="400" height="36" rx="18" fill="#2B3A82" opacity="0.08"/>
+    <!-- hero title lines -->
+    <rect x="200" y="120" width="480" height="18" rx="4" fill="#1A2340" opacity="0.85"/>
+    <rect x="200" y="148" width="340" height="18" rx="4" fill="#1A2340" opacity="0.85"/>
+    <rect x="200" y="184" width="420" height="11" rx="3" fill="#1A2340" opacity="0.28"/>
+    <!-- phone mockups -->
+    <rect x="700" y="100" width="130" height="230" rx="18" fill="#2B3A82" opacity="0.12" transform="rotate(-6,765,215)"/>
+    <rect x="780" y="90" width="140" height="250" rx="18" fill="#2B3A82" opacity="0.18"/>
+    <rect x="870" y="110" width="130" height="230" rx="18" fill="#2B3A82" opacity="0.12" transform="rotate(5,935,225)"/>
+    <!-- section divider -->
+    <rect x="200" y="380" width="800" height="1" fill="#1A2340" opacity="0.1"/>
+    <!-- feature cards row 1 -->
+    <rect x="200" y="400" width="240" height="80" rx="12" fill="#2B3A82" opacity="0.07"/>
+    <rect x="460" y="400" width="240" height="80" rx="12" fill="#2B3A82" opacity="0.07"/>
+    <rect x="720" y="400" width="240" height="80" rx="12" fill="#2B3A82" opacity="0.07"/>
+    <!-- feature cards row 2 -->
+    <rect x="200" y="496" width="240" height="80" rx="12" fill="#2B3A82" opacity="0.07"/>
+    <rect x="460" y="496" width="240" height="80" rx="12" fill="#2B3A82" opacity="0.07"/>
+    <rect x="720" y="496" width="240" height="80" rx="12" fill="#F26430" opacity="0.10"/>
+    <!-- accent dot -->
+    <circle cx="200" cy="120" r="5" fill="#F26430" opacity="0.7"/>
+  </svg>
+</template>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/fonts/fonts.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/colors.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/typography.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/spacing.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/effects.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/animations.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/base.css">
+  <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/styles.css">
+<link rel="stylesheet" href="../redesign/site-fixes.css?v=20260804-redesign-commit">
+  <script src="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/_ds_bundle.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--color-bg); }
+  </style>
+</helmet>
+
+<div style="background:var(--color-bg);min-height:100vh;font-family:var(--font-sans)">
+
+<!-- ── NAV ── -->
+<header style="position:sticky;top:0;z-index:100;padding:16px var(--gutter)">
+  <nav style="display:flex;justify-content:center">{{ nav }}</nav>
+</header>
+
+<!-- ── HERO ── -->
+<section data-screen-label="Hero" style="position:relative;padding:0 var(--gutter) 80px;background:linear-gradient(140deg,#EAF0FF 0%,#F3F6FE 40%,#FDF4F0 100%);margin-top:-68px;padding-top:100px;min-height:88vh;display:flex;flex-direction:column;justify-content:center">
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <div style="position:absolute;top:-120px;right:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,#C8111F 11%,transparent) 0%,transparent 65%)"></div>
+    <div style="position:absolute;bottom:-60px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 9%,transparent) 0%,transparent 65%)"></div>
+  </div>
+  <div style="max-width:var(--container);margin:0 auto;width:100%;position:relative">
+    <x-import component-from-global-scope="DesignSystem_c55586.Sparkle" size="{{ 22 }}" color="var(--color-accent)" delay="{{ sp1 }}" style="position:absolute;top:-20px;right:180px" hint-size="22px,22px"></x-import>
+    <x-import component-from-global-scope="DesignSystem_c55586.Sparkle" size="{{ 14 }}" color="var(--color-primary)" delay="{{ sp2 }}" style="position:absolute;top:60px;left:40px" hint-size="14px,14px"></x-import>
+    <x-import component-from-global-scope="DesignSystem_c55586.Sparkle" size="{{ 17 }}" color="var(--color-accent)" delay="{{ sp3 }}" style="position:absolute;bottom:20px;right:60px" hint-size="17px,17px"></x-import>
+
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
+      <!-- breadcrumb -->
+      <div style="display:flex;align-items:center;gap:8px">
+        <a href="../#projetos" style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);text-decoration:none;transition:color var(--dur-base)" style-hover="color:var(--color-primary)">projetos</a>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-200)">→</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--color-accent);font-weight:600">Velocidade Quase Máxima</span>
+      </div>
+      <!-- eyebrow -->
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent);margin:0">PRODUTO DIGITAL · PROCESSO AI-DRIVEN</p>
+      <!-- title -->
+      <h1 style="font-family:var(--font-display);font-size:clamp(36px,5.5vw,68px);line-height:1.04;letter-spacing:-0.025em;color:var(--ink-900);margin:0;max-width:760px">
+        <em style="font-style:italic;color:var(--color-accent)">Velocidade</em> Quase Máxima.
+      </h1>
+      <!-- tagline -->
+      <p style="font-family:var(--font-sans);font-size:clamp(15px,1.5vw,19px);color:var(--ink-500);line-height:1.65;max-width:580px;margin:0">Como uma planilha de campeonato amador de kart virou um produto digital publicado em produção com apoio de IA, em um único dia.</p>
+      <!-- tag row -->
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:2px">
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Produto digital</span>
+        <span style="color:var(--color-accent);font-size:9px">✦</span>
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">IA generativa</span>
+        <span style="color:var(--color-accent);font-size:9px">✦</span>
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Open Source</span>
+        <span style="color:var(--color-accent);font-size:9px">✦</span>
+        <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">2026</span>
+      </div>
+
+      <!-- meta cards -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:760px;margin-top:14px">
+        <div style="background:#fff;border:1px solid var(--ink-150);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Contexto</span>
+          <span style="font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900)">Kart amador</span>
+          <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Campeonato entre amigos com gestão manual de pontos em planilha.</span>
+        </div>
+        <div style="background:#fff;border:1px solid var(--ink-150);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Papel</span>
+          <span style="font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900)">Co-criadora</span>
+          <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Ideação de produto, wireframes, design system e direção do processo AI-driven.</span>
+        </div>
+        <div style="background:#fff;border:1px solid var(--ink-150);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:8px;text-align:left;box-shadow:0 1px 4px rgba(0,0,0,.05)">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Resultado</span>
+          <span style="font-family:var(--font-display);font-size:21px;font-weight:400;letter-spacing:-0.01em;color:var(--ink-900)">MVP em 1 dia</span>
+          <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Do rascunho em caderno ao app publicado na Vercel em uma tarde e noite.</span>
+        </div>
+      </div>
+
+      <a href="#contexto" style="display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--color-primary);color:#fff;text-decoration:none;box-shadow:var(--shadow-md);margin-top:8px;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(3px);box-shadow:var(--shadow-sm)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m6 13 6 6 6-6"></path></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTEXTO ── -->
+<section id="contexto" data-screen-label="Contexto" style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;gap:clamp(36px,5vw,80px);align-items:center;flex-wrap:wrap" class="ds-reveal">
+    <!-- phones left -->
+    <div style="flex:none;position:relative;width:clamp(260px,28vw,340px);height:clamp(340px,36vw,420px);margin:0 auto">
+      <img src="../redesign/uploads/vqm-ranking.png" alt="App VQM – Temporadas e Ranking" style="position:absolute;top:0;left:0;width:58%;border-radius:18px;transform:rotate(-6deg);filter:drop-shadow(0 20px 40px rgba(0,0,0,.22));display:block">
+      <img src="../redesign/uploads/vqm-perfil.png" alt="App VQM – Perfil do Piloto" style="position:absolute;bottom:0;right:0;width:66%;border-radius:18px;transform:rotate(4deg);filter:drop-shadow(0 24px 48px rgba(0,0,0,.26));display:block">
+    </div>
+    <!-- text right -->
+    <div style="flex:1;min-width:300px;display:flex;flex-direction:column;gap:20px">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">contexto</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Um problema descoberto em campo.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-500);line-height:1.7;margin:0">O <em style="font-style: italic; color: var(--ink-700);">Velocidade Quase Máxima</em> é um campeonato amador de kart entre amigos. Após cada bateria, o organizador precisava calcular os pontos em planilha e atualizar os resultados no grupo do WhatsApp.</p>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-500);line-height:1.7;margin:0">Otacilio percebeu essa dor na última etapa da temporada 2026.1. No dia seguinte, em parceria, o protótipo estava publicado em produção.</p>
+      <!-- challenge / solution -->
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <div style="background:#fff;border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start;border:1px solid var(--ink-150);box-shadow:0 1px 4px rgba(0,0,0,.04)">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-accent);font-weight:700;white-space:nowrap;padding-top:2px">Desafio</span>
+          <span style="font-family:var(--font-sans);font-size:14px;color:var(--ink-600);line-height:1.6">Calcular pontos manualmente, atualizar no WhatsApp e manter todos esperando após cada bateria.</span>
+        </div>
+        <div style="background:var(--color-primary);border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:flex-start">
+          <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:700;white-space:nowrap;padding-top:2px">Solução</span>
+          <span style="font-family:var(--font-sans);font-size:14px;color:rgba(255,255,255,.88);line-height:1.6">Um app completo com ranking, perfil do piloto e painel admin, publicado em produção no mesmo dia que a ideia foi gerada.</span>
+        </div>
+      </div>
+      <blockquote style="margin:0;padding:20px 24px;background:#fff;border-left:3px solid var(--color-accent);border-radius:0 14px 14px 0;box-shadow:0 2px 10px rgba(0,0,0,0.06)">
+        <p style="font-family:var(--font-display);font-size:clamp(15px,1.4vw,18px);font-style:italic;color:var(--ink-700);line-height:1.62;margin:0 0 10px">"É completamente surreal imaginar o que dá pra fazer num domingo inspirado com o auxílio de IA, tirar toda a concepção do zero de um produto e sair production ready com o MVP dele no mesmo dia."</p>
+        <cite style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-400);font-style:normal">— Otacilio Maia, co-criador</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ── O PROBLEMA ── -->
+<section data-screen-label="O Problema" style="padding:var(--section-y) var(--gutter);background:#fff">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:56px">
+
+    <div class="ds-reveal" style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">o problema</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(32px,4.4vw,58px);line-height:1.0;letter-spacing:-0.03em;color:var(--ink-900);margin:0">Planilha. WhatsApp. Espera.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-500);line-height:1.7;max-width:52ch;margin:0">A cada bateria, o mesmo fluxo manual se repetia.</p>
+    </div>
+
+    <!-- horizontal flow -->
+    <div class="ds-reveal" style="position:relative">
+      <div style="position:absolute;top:26px;left:27px;right:27px;height:1px;background:var(--ink-100)"></div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative">
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--color-accent) 22%, transparent); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; flex-shrink: 0; background-color: var(--paper); border-color: #e84a86">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4l3 3"></path></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">etapa 01</span>
+            <h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;color:var(--ink-900);margin:0;letter-spacing:-0.01em">Corrida termina</h3>
+            <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55;margin:0">Pilotos aguardam o resultado ser enviado pelo organizador via WhatsApp.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--color-accent) 22%, transparent); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; flex-shrink: 0; background-color: var(--paper); border-color: #E84A86">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="12" x2="12" y2="18"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">etapa 02</span>
+            <h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;color:var(--ink-900);margin:0;letter-spacing:-0.01em">Planilha manual</h3>
+            <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55;margin:0">Calcula pontos de cada piloto, que somam para a classificação geral no campeonato.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--color-accent) 22%, transparent); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; flex-shrink: 0; background-color: var(--paper); border-color: #E84A86">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">etapa 03</span>
+            <h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;color:var(--ink-900);margin:0;letter-spacing:-0.01em">Post no WhatsApp</h3>
+            <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55;margin:0">Resultados gerados e postados no grupo, sem contexto de evolução individual do corredor.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div style="width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--color-accent) 22%, transparent); display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; flex-shrink: 0; background-color: var(--paper); border-color: #E84A86">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">etapa 04</span>
+            <h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;color:var(--ink-900);margin:0;letter-spacing:-0.01em">A planilha é o histórico</h3>
+            <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55;margin:0">O piloto acessa sua evolução individual, pontuação acumulada pela planilha.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- planilha artefato -->
+    <div class="ds-reveal" style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300);white-space:nowrap">o artefato</span>
+        <div style="flex:1;height:1px;background:var(--ink-100)"></div>
+        <span style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-300);white-space:nowrap">planilha de pontuação · 2025</span>
+      </div>
+      <div style="overflow-x: auto; border-radius: 16px; border: 1.5px solid var(--ink-200); box-shadow: var(--shadow-sm)">
+        <table style="border-collapse:collapse;width:100%;min-width:720px;font-family:var(--font-sans)">
+          <thead>
+            <tr>
+              <td colspan="9" style="padding: 10px 18px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--paper); text-align: right; border-bottom: 1px solid var(--border); background-color: var(--color-primary)">TABELA DE CLASSIFICAÇÃO 2025</td>
+            </tr>
+            <tr style="background:transparent">
+              <th style="padding: 10px 16px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--paper); text-align: left; border-right: 1px solid var(--border); font-style: italic; min-width: 160px; background: color-mix(in srgb, var(--color-primary) 78%, white)">PILOTOS</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">JAN</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">FEV</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">MAR</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">ABR</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">MAI</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">JUN</th>
+              <th style="padding: 10px 12px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; border-right: 1px solid var(--border); font-style: italic; min-width: 62px; background: color-mix(in srgb, var(--color-primary) 78%, white)">JUL</th>
+              <th style="padding: 10px 16px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); text-align: center; font-style: italic; min-width: 100px; background: color-mix(in srgb, var(--color-primary) 78%, white)">SOMA DOS PONTOS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- rank 1 -->
+            <tr style="background:transparent;border-left:3px solid var(--color-accent)">
+              <td style="padding: 8px 16px; font-family: var(--font-sans); font-size: 13px; font-weight: 700; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">CARLOS</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">20</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">26</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">22</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">20</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">26</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">26</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">140</td>
+            </tr>
+            <!-- rank 2 -->
+            <tr style="background:transparent;border-left:3px solid color-mix(in srgb, var(--color-accent) 50%, transparent)">
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">PEDRO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">22</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">16</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">25</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">14</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">23</td>
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">118</td>
+            </tr>
+            <!-- rank 3 -->
+            <tr style="background:transparent;border-left:3px solid color-mix(in srgb, var(--color-accent) 28%, transparent)">
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">LUCAS</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">20</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">22</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">20</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">17</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">115</td>
+            </tr>
+            <!-- demais pilotos -->
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">RAFAEL</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">16</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">26</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">10</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">22</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">8</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">25</td>
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">107</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">GABRIEL</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">26</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">14</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">16</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">12</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">104</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">MATEUS</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">16</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">14</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">20</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">15</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">20</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">16</td>
+              <td style="padding: 8px 16px; font-size: 13px; font-weight: 600; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">101</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">OTÁVIO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">8</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">10</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">12</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">12</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">10</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">12</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">64</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">MARCOS</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">14</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">12</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">10</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">10</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">8</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">54</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">DAVID</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">11</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">16</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">7</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">52</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">THIAGO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">4</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">6</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">8</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">12</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">14</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">44</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">BRUNO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">6</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">18</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">8</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">5</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">37</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">DANIEL</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">5</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">6</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">6</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">6</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">23</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">IGOR</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">22</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">22</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">LEANDRO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">5</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">7</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">7</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">19</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">SÉRGIO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">12</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">12</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">FÁBIO</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">10</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">10</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">NICOLAS</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">4</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">6</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--ink-50)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">10</td>
+            </tr>
+            <tr style="background:transparent;border-left:3px solid transparent">
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">ELOÍSA</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">0</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-800); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">0</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 12px; font-size: 13px; color: var(--ink-200); text-align: center; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); background-color: var(--paper)">—</td>
+              <td style="padding: 8px 16px; font-size: 13px; color: var(--ink-800); text-align: center; border-bottom: 1px solid var(--border); background-color: color-mix(in srgb, var(--color-primary) 9%, var(--paper))">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-family:var(--font-mono);font-size:9.5px;color:var(--ink-300);letter-spacing:0.08em;text-align:right;margin:0;text-transform:uppercase">Nomes fictícios · estrutura e dados originais preservados</p>
+    </div>
+
+    <!-- stat bar -->
+
+
+  </div>
+</section>
+
+<!-- ── A OPORTUNIDADE ── -->
+<section data-screen-label="A Oportunidade" style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;gap:clamp(40px,6vw,80px);align-items:flex-start;flex-wrap:wrap">
+
+    <div class="ds-reveal" style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:18px;position:sticky;top:90px">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">a oportunidade</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.4vw,46px);line-height:1.04;letter-spacing:-0.025em;color:var(--ink-900);margin:0">Da planilha a um app completo.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,16px);color:var(--ink-500);line-height:1.7;max-width:36ch;margin:0">O sistema nasceu para substituir a planilha, mas evoluiu para um app público com identidade própria dando autonomia para o organizador e para cada piloto.</p>
+    </div>
+
+    <!-- feature grid editorial -->
+    <div class="ds-reveal" style="flex:1;min-width:300px;border:1px solid var(--ink-150);border-radius:var(--radius-xl);overflow:hidden;background:#fff">
+      <div style="display:grid;grid-template-columns:1fr 1fr">
+
+        <div style="padding:22px 24px;border-right:1px solid var(--ink-100);border-bottom:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">01</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Ranking geral</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Pontuação acumulada e posição por temporada.</span>
+        </div>
+        <div style="padding:22px 24px;border-bottom:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">02</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Calendário</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Próximas e anteriores baterias com detalhes.</span>
+        </div>
+
+        <div style="padding:22px 24px;border-right:1px solid var(--ink-100);border-bottom:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">03</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Perfil do piloto</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Nome, posição, melhor volta e evolução.</span>
+        </div>
+        <div style="padding:22px 24px;border-bottom:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">04</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Análise de corrida</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Métricas, gráficos e vídeos da bateria.</span>
+        </div>
+
+        <div style="padding:22px 24px;border-right:1px solid var(--ink-100);border-bottom:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">05</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Lap-to-lap</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Upload e validação de PDF pelo piloto.</span>
+        </div>
+        <div style="padding:22px 24px;border-bottom:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">06</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Painel admin</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Login simples e upload do PDF oficial.</span>
+        </div>
+
+        <div style="padding:22px 24px;border-right:1px solid var(--ink-100);display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">07</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Pontuação automática</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Tabela oficial, bônus pole/MV, penalizações.</span>
+        </div>
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-300)">08</span>
+          <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);color:var(--ink-900)">Open Source</span>
+          <span style="font-family:var(--font-sans);font-size:12.5px;color:var(--ink-400);line-height:1.5">Código público no GitHub com documentação do processo.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- ── PROCESSO AI-DRIVEN ── -->
+<section data-screen-label="Processo" style="padding:var(--section-y) var(--gutter);background:linear-gradient(160deg,#F3F5FA 0%,#F7F4FC 100%)">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:40px">
+
+    <div class="ds-reveal" style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">processo ai-driven</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">De rascunho a MVP em um domingo.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:56ch;margin:0">Sete etapas conectadas — cada ferramenta recebeu insumos concretos e entregou material para a próxima.</p>
+    </div>
+
+    <div style="max-width:860px;margin:0 auto;width:100%;background:#fff;border:1px solid var(--ink-100);border-radius:var(--radius-2xl);padding:clamp(20px,3vw,36px);box-shadow:var(--shadow-sm)" class="ds-reveal">
+
+      <!-- 01 -->
+      <div style="display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--ink-100)">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">01</span>
+          </div>
+          <div style="width:1px;flex:1;background:var(--ink-100);margin-top:8px;min-height:16px"></div>
+        </div>
+        <div style="flex:1;padding-top:3px">
+          <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0 0 7px">Observação da dor real</h3>
+          <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0">Otacilio percebeu o esforço manual do organizador para calcular pontos após cada bateria e atualizar o grupo de WhatsApp. A dor era real, concreta e repetível a cada corrida.</p>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div style="display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--ink-100)">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">02</span>
+          </div>
+          <div style="width:1px;flex:1;background:var(--ink-100);margin-top:8px;min-height:16px"></div>
+        </div>
+        <div style="flex:1;padding-top:3px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+            <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Ideação em dupla</h3>
+            <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;background:var(--pastel-coral);color:var(--color-accent);padding:3px 8px;border-radius:var(--radius-pill)">Áudios gravados</span>
+          </div>
+          <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0">Amanda trouxe ideias de produto como o perfil do piloto com análises por corrida. As conversas foram gravadas em áudio, gerando material bruto de discovery para a próxima etapa.</p>
+        </div>
+      </div>
+
+      <!-- 03 — WITH SKETCHES -->
+      <div style="display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--ink-100)">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">03</span>
+          </div>
+          <div style="width:1px;flex:1;background:var(--ink-100);margin-top:8px;min-height:16px"></div>
+        </div>
+        <div style="flex:1;padding-top:3px;display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+              <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Wireframes manuais</h3>
+              <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;background:#F4EFE6;color:var(--ink-500);padding:3px 8px;border-radius:var(--radius-pill)">Caderno</span>
+            </div>
+            <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0">Amanda desenhou os primeiros fluxos em caderno: Home, Ranking, Calendário, Perfil do Competidor, Detalhe da Corrida e Admin. Rascunhos simples — mas o artefato mais valioso de todo o processo.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+            <div style="position:relative">
+              <img src="../redesign/uploads/vqm-sketch-1.png" alt="Wireframe Home + Calendário" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Home · Calendário</div>
+            </div>
+            <div style="position:relative">
+              <img src="../redesign/uploads/vqm-sketch-2.png" alt="Wireframe Perfil + Corrida" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Perfil · Corrida</div>
+            </div>
+            <div style="position:relative">
+              <img src="../redesign/uploads/vqm-sketch-3.png" alt="Wireframe Ranking" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Ranking</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div style="display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--ink-100)">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">04</span>
+          </div>
+          <div style="width:1px;flex:1;background:var(--ink-100);margin-top:8px;min-height:16px"></div>
+        </div>
+        <div style="flex:1;padding-top:3px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+            <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">ChatGPT → Requisitos e refinamento</h3>
+            <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;background:var(--pastel-mint);color:#1A6B3A;padding:3px 8px;border-radius:var(--radius-pill)">ChatGPT</span>
+          </div>
+          <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0 0 16px">Os áudios e wireframes foram processados pelo ChatGPT para estruturar um documento de requisitos com regras de negócio, fluxos e decisões de produto — incluindo wireframes digitais complementares.</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+            <div style="position:relative">
+              <img src="../redesign/uploads/WhatsApp Image 2026-06-21 at 18.37.11.jpeg" alt="Wireframe Home" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Home</div>
+            </div>
+            <div style="position:relative">
+              <img src="../redesign/uploads/WhatsApp Image 2026-06-21 at 18.37.11 (1).jpeg" alt="Wireframe Calendário" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Calendário</div>
+            </div>
+            <div style="position:relative">
+              <img src="../redesign/uploads/WhatsApp Image 2026-06-21 at 18.37.11 (2).jpeg" alt="Wireframe Perfil do Competidor" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Perfil</div>
+            </div>
+            <div style="position:relative">
+              <img src="../redesign/uploads/WhatsApp Image 2026-06-21 at 18.37.11 (3).jpeg" alt="Wireframe Corrida" style="width:100%;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,0.09);display:block">
+              <div style="position:absolute;bottom:5px;left:5px;background:rgba(0,0,0,0.52);color:#fff;font-family:var(--font-mono);font-size:8.5px;letter-spacing:0.07em;text-transform:uppercase;padding:3px 6px;border-radius:4px">Corrida</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div style="display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--ink-100)">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">05</span>
+          </div>
+          <div style="width:1px;flex:1;background:var(--ink-100);margin-top:8px;min-height:16px"></div>
+        </div>
+        <div style="flex:1;padding-top:3px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+            <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Claude Design → Sistema + Mockups</h3>
+            <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;background:var(--pastel-sky);color:var(--color-primary);padding:3px 8px;border-radius:var(--radius-pill)">Claude Design</span>
+          </div>
+          <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0">Com os requisitos e wireframes como base, o Claude Design gerou design system completo — tipografia, tokens de cor, componentes — e protótipos de todas as telas do app.</p>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div style="display:flex;gap:20px;padding:20px 4px;border-bottom:1px solid var(--ink-100)">
+        <div style="flex:none;display:flex;flex-direction:column;align-items:center">
+          <div style="width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">06</span>
+          </div>
+          <div style="width:1px;flex:1;background:var(--ink-100);margin-top:8px;min-height:16px"></div>
+        </div>
+        <div style="flex:1;padding-top:3px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+            <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Codex → Implementação</h3>
+            <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;background:var(--pastel-lilac);color:#5B3E9B;padding:3px 8px;border-radius:var(--radius-pill)">Codex (OpenAI)</span>
+          </div>
+          <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0">Com design system, mockups e requisitos definidos, o Codex implementou o sistema como web app PWA em Next.js. Os tokens de Claude haviam acabado — o Codex entrou como alternativa e entregou.</p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div style="display:flex;gap:20px;padding:20px 4px">
+        <div style="flex:none;width:44px;height:44px;border-radius:50%;background:var(--color-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:#fff;letter-spacing:0.04em">07</span>
+        </div>
+        <div style="flex:1;padding-top:3px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px">
+            <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Produto publicado e evolução contínua</h3>
+            <span style="font-family:var(--font-mono);font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;background:#E8F5E9;color:#2E7D32;padding:3px 8px;border-radius:var(--radius-pill)">Em produção</span>
+          </div>
+          <p style="font-family:var(--font-sans);font-size:14.5px;color:var(--ink-500);line-height:1.65;margin:0">Em uma tarde e noite de domingo, o app foi publicado na Vercel e aberto no GitHub com documentação completa. O refinamento acontece de forma incremental, a cada nova etapa do campeonato.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUTO FINAL ── -->
+<section data-screen-label="Produto Final" style="padding:var(--section-y) var(--gutter);background:#fff">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:44px">
+
+    <!-- HEADER -->
+    <div class="ds-reveal" style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">produto final</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Um app completo, publicado e open source.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:58ch;margin:0">O MVP entrega um sistema funcional para organizar, publicar e acompanhar o campeonato — acessível a qualquer piloto pelo navegador.</p>
+    </div>
+
+    <!-- SCREENSHOTS -->
+    <div class="ds-reveal" style="display:flex;gap:24px;justify-content:center;flex-wrap:wrap;align-items:flex-end">
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img src="../redesign/uploads/vqm-ranking.png" alt="Tela de Temporadas e Ranking" style="width:clamp(160px,16vw,210px);border-radius:20px;box-shadow:0 14px 38px rgba(0,0,0,0.12);display:block">
+        <div style="text-align:center">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:3px">Temporadas</div>
+          <div style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400)">Ranking histórico</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img src="../redesign/uploads/vqm-corrida.png" alt="Tela de Detalhe da Corrida" style="width:clamp(170px,17vw,220px);border-radius:20px;box-shadow:0 18px 48px rgba(0,0,0,0.15);display:block">
+        <div style="text-align:center">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:3px">Corrida</div>
+          <div style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400)">Detalhes e vídeos da bateria</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;align-items:center">
+        <img src="../redesign/uploads/vqm-perfil.png" alt="Tela de Perfil do Piloto" style="width:clamp(160px,16vw,210px);border-radius:20px;box-shadow:0 14px 38px rgba(0,0,0,0.12);display:block">
+        <div style="text-align:center">
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:3px">Perfil do Piloto</div>
+          <div style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400)">Evolução e melhor volta</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE CARDS 3-col -->
+    <div class="ds-reveal" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">01</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Home pública</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Próximo evento, contagem regressiva e pódio da temporada.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">02</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Ranking</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Pontuação por etapa, posição geral e histórico da temporada.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">03</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Calendário</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Próximas e anteriores baterias com local e data.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">04</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Perfil do piloto</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Nome, posição, melhor volta e evolução ao longo das etapas.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">05</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Detalhe da corrida</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Métricas, gráficos volta a volta e vídeos da bateria.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">06</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Lap-to-lap</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Upload e validação de PDF de tempos pelo próprio piloto.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">07</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Admin</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Login simples e upload do PDF oficial da corrida.</span>
+      </div>
+      <div style="border:1px solid var(--ink-100);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">08</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Pontuação automática</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-400);line-height:1.55">Tabela oficial, bônus de pole e melhor volta, penalizações.</span>
+      </div>
+      <div style="background:color-mix(in srgb, var(--color-accent) 7%, #fff);border:1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);border-radius:var(--radius-xl);padding:20px 22px;display:flex;flex-direction:column;gap:6px">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">09</span>
+        <span style="font-family:var(--font-display);font-size:clamp(15px,1.5vw,18px);letter-spacing:-0.01em;color:var(--ink-900);line-height:1.15">Importação de PDF</span>
+        <span style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.55">Processamento automático do report oficial de resultados.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IA COMO PARCEIRA ── -->
+<section data-screen-label="IA como parceira" style="padding:var(--section-y) var(--gutter);background:var(--color-bg);position:relative;overflow:hidden">
+
+  <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:52px;position:relative">
+
+    <!-- header -->
+    <div class="ds-reveal" style="display:flex;flex-direction:column;gap:10px">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">ia como parceira</p>
+      <h2 style="font-family: var(--font-display); font-size: clamp(32px,4vw,56px); line-height: 1.02; letter-spacing: -0.025em; color: var(--ink-900); margin: 0">Cada ferramenta com seu papel.</h2>
+    </div>
+
+    <!-- pipeline: 4 colunas com seta entre elas -->
+    <div class="ds-reveal" style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:0;align-items:start">
+
+      <!-- ChatGPT -->
+      <div style="display:flex;flex-direction:column;gap:16px;padding:28px 24px;border-radius:var(--radius-2xl);background:#fff;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm)">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;background:var(--pastel-mint);color:#1A6B3A;padding:4px 10px;border-radius:var(--radius-pill);width:fit-content">ChatGPT</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Discovery e Requisitos</h3>
+          <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.65;margin:0">Transcrição dos áudios, requisitos, regras de negócio e documento de produto.</p>
+        </div>
+        <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--ink-100)">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-300)">output → doc de requisitos</span>
+        </div>
+      </div>
+
+      <!-- seta -->
+      <div style="display:flex;align-items:center;justify-content:center;padding:0 8px;margin-top:52px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-200)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </div>
+
+      <!-- Claude Design -->
+      <div style="display:flex;flex-direction:column;gap:16px;padding:28px 24px;border-radius:var(--radius-2xl);background:var(--pastel-sky);border:1px solid color-mix(in srgb,var(--color-primary) 20%,transparent);box-shadow:var(--shadow-sm)">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;background:var(--pastel-sky);color:var(--color-primary);padding:4px 10px;border-radius:var(--radius-pill);width:fit-content">Claude Design</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Design System e Mockups</h3>
+          <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.65;margin:0">Design system completo e protótipos de todas as telas do app.</p>
+        </div>
+        <div style="margin-top:auto;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--color-primary) 18%,transparent)">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-400)">output → tokens + mockups</span>
+        </div>
+      </div>
+
+      <!-- seta -->
+      <div style="display:flex;align-items:center;justify-content:center;padding:0 8px;margin-top:52px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-200)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </div>
+
+      <!-- Codex -->
+      <div style="display:flex;flex-direction:column;gap:16px;padding:28px 24px;border-radius:var(--radius-2xl);background:#fff;border:1px solid var(--ink-100);box-shadow:var(--shadow-sm)">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;background:var(--pastel-lilac);color:#5B3E9B;padding:4px 10px;border-radius:var(--radius-pill);width:fit-content">Codex</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Implementação</h3>
+          <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-500);line-height:1.65;margin:0">PWA em Next.js com os tokens e mockups como base. Publicado na Vercel no mesmo dia.</p>
+        </div>
+        <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--ink-100)">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-300)">output → app publicado</span>
+        </div>
+      </div>
+
+      <!-- seta -->
+      <div style="display:flex;align-items:center;justify-content:center;padding:0 8px;margin-top:52px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--ink-200)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+      </div>
+
+      <!-- Humanos -->
+      <div style="display:flex;flex-direction:column;gap:16px;padding:28px 24px;border-radius:var(--radius-2xl);background:var(--pastel-coral);border:1px solid color-mix(in srgb,var(--color-accent) 25%,transparent);box-shadow:var(--shadow-sm)">
+        <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.18em;text-transform:uppercase;background:var(--pastel-coral);color:var(--color-accent);padding:4px 10px;border-radius:var(--radius-pill);width:fit-content">Humanos ✦</span>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h3 style="font-family:var(--font-display);font-size:clamp(17px,1.8vw,22px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0">Contexto e Decisões</h3>
+          <p style="font-family:var(--font-sans);font-size:13px;color:var(--ink-600);line-height:1.65;margin:0">Problema, ideação, curadoria e refinamento. A IA acelerou — as decisões foram humanas.</p>
+        </div>
+        <div style="margin-top:auto;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--color-accent) 20%,transparent)">
+          <span style="font-family:var(--font-mono);font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-400)">sempre presentes</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- quote -->
+
+
+  </div>
+</section>
+
+<!-- ── APRENDIZADOS ── -->
+<section data-screen-label="Aprendizados" style="padding:var(--section-y) var(--gutter);background:#fff">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;gap:clamp(40px,6vw,80px);align-items:flex-start;flex-wrap:wrap" class="ds-reveal">
+    <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:16px;position:sticky;top:90px">
+      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">aprendizados</p>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);line-height:1.04;letter-spacing:-0.022em;color:var(--ink-900);margin:0">O que esse projeto reforçou.</h2>
+      <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,16px);color:var(--ink-500);line-height:1.7;max-width:36ch;margin:0">De um problema de fim de semana a um produto publicado — o VQM comprimiu meses de processo em horas.</p>
+    </div>
+    <div style="flex:1;min-width:300px;display:flex;flex-direction:column;gap:12px">
+      <div style="background:var(--color-bg);border:1px solid var(--ink-150);border-radius:var(--radius-xl);padding:22px 24px;display:flex;gap:14px;align-items:flex-start;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="flex:none;width:34px;height:34px;border-radius:10px;background:#FFF0F0;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        </div>
+        <div><h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0 0 4px">Dores específicas geram os melhores produtos</h3><p style="font-family:var(--font-sans);font-size:13.5px;color:var(--ink-500);line-height:1.6;margin:0">A especificidade — um campeonato de amigos — foi um trunfo, não uma limitação.</p></div>
+      </div>
+      <div style="background:var(--color-bg);border:1px solid var(--ink-150);border-radius:var(--radius-xl);padding:22px 24px;display:flex;gap:14px;align-items:flex-start;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="flex:none;width:34px;height:34px;border-radius:10px;background:#FFF5F0;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+        </div>
+        <div><h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0 0 4px">Rascunhos simples são insubstituíveis</h3><p style="font-family:var(--font-sans);font-size:13.5px;color:var(--ink-500);line-height:1.6;margin:0">Os wireframes em caderno foram mais claros que qualquer descrição em texto — e guiaram todo o processo.</p></div>
+      </div>
+      <div style="background:var(--color-bg);border:1px solid var(--ink-150);border-radius:var(--radius-xl);padding:22px 24px;display:flex;gap:14px;align-items:flex-start;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="flex:none;width:34px;height:34px;border-radius:10px;background:#EAF0FF;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        </div>
+        <div><h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0 0 4px">Requisitos claros reduzem retrabalho com IA</h3><p style="font-family:var(--font-sans);font-size:13.5px;color:var(--ink-500);line-height:1.6;margin:0">A qualidade do output de cada ferramenta foi diretamente proporcional à clareza dos insumos fornecidos.</p></div>
+      </div>
+      <div style="background:var(--color-bg);border:1px solid var(--ink-150);border-radius:var(--radius-xl);padding:22px 24px;display:flex;gap:14px;align-items:flex-start;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="flex:none;width:34px;height:34px;border-radius:10px;background:#EEF8F2;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3DAB6D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        </div>
+        <div><h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0 0 4px">MVP rápido pede refinamento incremental</h3><p style="font-family:var(--font-sans);font-size:13.5px;color:var(--ink-500);line-height:1.6;margin:0">O sistema saiu em um dia. O refinamento acontece aos poucos, com uso real após cada bateria do campeonato.</p></div>
+      </div>
+      <div style="background:var(--color-bg);border:1px solid var(--ink-150);border-radius:var(--radius-xl);padding:22px 24px;display:flex;gap:14px;align-items:flex-start;transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="flex:none;width:34px;height:34px;border-radius:10px;background:#FFF0EB;display:flex;align-items:center;justify-content:center">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+        </div>
+        <div><h3 style="font-family:var(--font-display);font-size:clamp(16px,1.6vw,20px);font-weight:400;letter-spacing:-0.01em;color:var(--ink-900);margin:0 0 4px">Documentar o processo tem valor de produto</h3><p style="font-family:var(--font-sans);font-size:13.5px;color:var(--ink-500);line-height:1.6;margin:0">A documentação pública no GitHub sobre o processo com IA se tornou tão relevante quanto o sistema.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FECHAMENTO ── -->
+<section data-screen-label="Fechamento" style="padding:var(--section-y) var(--gutter);background:var(--color-bg)">
+  <div style="max-width:780px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:28px;align-items:center" class="ds-reveal">
+    <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent);margin:0">✦ fechamento</p>
+    <h2 style="font-family:var(--font-display);font-size:clamp(24px,3.6vw,48px);line-height:1.1;letter-spacing:-0.025em;color:var(--ink-900);margin:0">
+      De uma planilha atualizada manualmente a um MVP publicado no mesmo dia.
+    </h2>
+    <p style="font-family:var(--font-sans);font-size:clamp(15px,1.4vw,18px);color:var(--ink-500);line-height:1.72;max-width:54ch;margin:0">
+      O Velocidade Quase Máxima mostra como IA, contexto real e decisões de produto podem acelerar a criação de soluções digitais úteis — sem abrir mão da qualidade ou da intenção.
+    </p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+      <a href="https://velocidadequasemaxima.com.br" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:14px 26px;background:var(--color-accent);color:#fff;font-family:var(--font-sans);font-size:14px;font-weight:600;text-decoration:none;border-radius:var(--radius-pill);transition:transform var(--dur-base),box-shadow var(--dur-base)" style-hover="transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb, var(--color-accent) 50%, transparent)">
+        Acessar o app
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+      </a>
+      <a href="https://github.com/OtacilioN/sistema-campeonato-kart/blob/main/docs/documentacao-processo.md" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:14px 26px;background:transparent;color:var(--ink-600);font-family:var(--font-sans);font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);transition:border-color var(--dur-base),color var(--dur-base)" style-hover="border-color:var(--ink-400);color:var(--ink-900)">
+        Ver documentação
+      </a>
+      <a href="https://github.com/OtacilioN/sistema-campeonato-kart" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:14px 26px;background:transparent;color:var(--ink-600);font-family:var(--font-sans);font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--border-strong);border-radius:var(--radius-pill);transition:border-color var(--dur-base),color var(--dur-base)" style-hover="border-color:var(--ink-400);color:var(--ink-900)">
+        GitHub open source
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTINUE EXPLORANDO ── -->
+<section style="padding:var(--section-y) var(--gutter);background:var(--color-bg)">
+  <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <p style="font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #E84A86; margin: 0">continue explorando</p>
+        <h2 style="font-family:var(--font-display);font-size:clamp(24px,2.6vw,34px);line-height:1.08;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Outros projetos.</h2>
+      </div>
+      <a href="../marty/" style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-sans);font-size:14px;font-weight:600;color:var(--color-primary);text-decoration:none;transition:gap var(--dur-base)" style-hover="gap:12px">
+        Ver todos
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+      </a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px">
+      <a href="../marty/" style="text-decoration:none;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--color-bg);padding:28px 30px;display:flex;flex-direction:column;gap:12px;transition:border-color var(--dur-base),transform var(--dur-base),box-shadow var(--dur-base)" style-hover="border-color:var(--border-strong);transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Design conversacional</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.12;letter-spacing:-0.02em;color:var(--text-strong);margin:0">Marty</h3>
+        <p style="font-family:var(--font-sans);font-size:14px;color:var(--text-muted);line-height:1.6;margin:0">Bot não oficial para participantes da Campus Party Nordeste 2024.</p>
+      </a>
+      <a href="../mai/" style="text-decoration:none;border-radius:var(--radius-xl);border:1px solid var(--border);background:var(--color-bg);padding:28px 30px;display:flex;flex-direction:column;gap:12px;transition:border-color var(--dur-base),transform var(--dur-base),box-shadow var(--dur-base)" style-hover="border-color:var(--border-strong);transform:translateY(-3px);box-shadow:var(--shadow-md)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--color-accent)">Design conversacional</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
+        </div>
+        <h3 style="font-family:var(--font-display);font-size:clamp(20px,2.2vw,26px);font-weight:400;line-height:1.12;letter-spacing:-0.02em;color:var(--text-strong);margin:0">Mai</h3>
+        <p style="font-family:var(--font-sans);font-size:14px;color:var(--text-muted);line-height:1.6;margin:0">Assistente conversacional do AprendiZAP que prepara parceiros iFood para o Encceja.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer id="contato" style="padding:var(--section-y) var(--gutter);background:var(--color-bg);position:relative;z-index:2">
+  <div style="max-width:var(--container);margin:0 auto;border-radius:var(--radius-2xl);overflow:hidden;border:1px solid var(--border)">
+    <div style="padding:64px 72px;display:flex;gap:80px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:20px">
+        <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--color-accent)">contato</div>
+        <div style="font-family:var(--font-display);font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-0.022em;color:var(--text-strong)">Tem um problema que vale resolver?</div>
+        <p style="font-family:var(--font-sans);font-size:var(--text-base);line-height:1.6;color:var(--text-muted);margin:0;max-width:40ch">Esse é o meu tipo favorito. Me conta.</p>
+        <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="../#contato" hint-size="auto,52px">Enviar email</x-import>
+      </div>
+      <div style="flex:none;width:1px;height:180px;background:var(--border)"></div>
+      <div style="flex:none;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">Me encontra também em</div>
+        <div style="display:flex;gap:10px">
+          <a href="https://www.linkedin.com/in/amandagnascimento/" target="_blank" rel="noreferrer" aria-label="LinkedIn" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">in</a>
+          <a href="https://www.behance.net/amandolandia" target="_blank" rel="noreferrer" aria-label="Behance" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">Bē</a>
+        </div>
+        <x-import component-from-global-scope="DesignSystem_c55586.LangSwitch" value="{{ lang }}" on-change="{{ setLang }}" hint-size="auto,44px">
+        </x-import>
+      </div>
+    </div>
+    <div style="padding:18px 72px;border-top:1px solid var(--border);display:flex;justify-content:flex-start;align-items:center">
+      <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">© 2026 Amanda Gomes.</div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = { scrolled: false, activeNav: 'projetos', lang: 'pt' };
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const s = window.scrollY > 60;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+
+    const obs = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); }
+      }),
+      { threshold: 0.06 }
+    );
+    document.querySelectorAll('.ds-reveal').forEach(el => obs.observe(el));
+    this._obs = obs;
+  }
+
+  componentWillUnmount() {
+    if (this._obs) this._obs.disconnect();
+    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+  }
+
+  renderVals() {
+    const h = React.createElement;
+    const scrolled = this.state.scrolled;
+
+    const navWrapStyle = scrolled ? {
+      display: 'flex', gap: '2px', alignItems: 'center',
+      background: 'color-mix(in srgb, var(--color-surface) 82%, transparent)',
+      backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)',
+      border: '1px solid var(--border)', borderRadius: 'var(--radius-pill)',
+      padding: '6px', boxShadow: 'var(--shadow-md), inset 0 1px 0 rgba(255,255,255,.5)',
+    } : { display: 'flex', gap: '2px', alignItems: 'center' };
+
+    const NAV_ITEMS = [
+      { key: 'home',        label: 'home',        href: '../' },
+      { key: 'projetos',    label: 'projetos',    href: '../#projetos' },
+      { key: 'publicacoes', label: 'publicações', href: '../#publicacoes' },
+      { key: 'sobre',       label: 'sobre',       href: '../#sobre' },
+      { key: 'contato',     label: 'contato',     href: '../#contato' },
+    ];
+
+    const sparkle = (color) => h('svg', { width: '6', height: '6', viewBox: '0 0 24 24', fill: color, style: { display: 'block', flexShrink: 0 } },
+      h('path', { d: 'M12 0c.9 6.4 4.6 10.1 12 12-7.4 1.9-11.1 5.6-12 12-.9-6.4-4.6-10.1-12-12C7.4 10.1 11.1 6.4 12 0Z' })
+    );
+
+    const nav = h('div', { style: navWrapStyle },
+      NAV_ITEMS.map(item => {
+        const active = item.key === this.state.activeNav;
+        return h('a', {
+          key: item.key, href: item.href,
+          onClick: () => this.setState({ activeNav: item.key }),
+          style: {
+            padding: '8px 14px', fontFamily: 'var(--font-sans)', fontSize: '14px',
+            fontWeight: active ? '700' : '400',
+            color: active ? 'var(--color-primary)' : 'var(--ink-500)',
+            textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+            gap: '6px', whiteSpace: 'nowrap', transition: 'color var(--dur-base)',
+          }
+        },
+          sparkle(active ? 'var(--color-accent)' : 'transparent'),
+          item.label,
+          sparkle(active ? 'var(--color-accent)' : 'transparent'),
+        );
+      })
+    );
+
+    return {
+      nav,
+      lang: this.state.lang,
+      setLang: (id) => this.setState({ lang: id }),
+      sp1: 0, sp2: 1.1, sp3: 0.6,
+    };
+  }
+}
+</script>
+</body>
+</html>
