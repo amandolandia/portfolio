@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-projects-polish";
+const assetVersion = "20260804-projects-soft-bg";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -266,11 +266,12 @@ function projectsCatalogPage() {
   </header>
 
   <main>
-    <section class="projects-catalog-hero" style="position:relative;padding:0 var(--gutter) 72px;background:linear-gradient(140deg,#F3F6FE 0%,#F7F8FC 52%,#FCF7F4 100%);margin-top:0;padding-top:112px;display:flex;flex-direction:column;justify-content:center">
+    <section class="projects-catalog-hero" style="position:relative;padding:0 var(--gutter) 72px;background:linear-gradient(135deg,#EAF0FF 0%,#F3F6FE 38%,#FDF4F0 100%);margin-top:0;padding-top:112px;display:flex;flex-direction:column;justify-content:center">
       <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
         <div style="position:absolute;top:-140px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 5%,transparent) 0%,transparent 65%)"></div>
         <div style="position:absolute;bottom:-80px;left:-110px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 4%,transparent) 0%,transparent 65%)"></div>
       </div>
+      <div aria-hidden="true" style="position:absolute;bottom:-40px;left:0;right:0;height:160px;background:linear-gradient(to bottom,rgba(251,252,254,0) 0%,rgba(251,252,254,.55) 40%,rgba(251,252,254,.9) 70%,rgba(251,252,254,1) 100%);pointer-events:none;z-index:1"></div>
       <div style="max-width:var(--container);margin:0 auto;width:100%;position:relative;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
         <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent);margin:0">projetos</p>
         <h1 style="font-family:var(--font-display);font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-0.025em;color:var(--ink-900);margin:0;max-width:780px"><span class="catalog-title-line">Catálogo de</span> <span class="catalog-title-line">projetos.</span></h1>
