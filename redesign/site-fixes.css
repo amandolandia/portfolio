@@ -697,6 +697,27 @@ header.site-nav-shell nav a.is-active[style] svg {
   [style*="font-size:11px"][style*="letter-spacing:0.14em"] {
     letter-spacing: 0.08em !important;
   }
+
+  div.ds-marquee-track[style] {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 48px !important;
+    width: max-content !important;
+    min-width: max-content !important;
+    height: auto !important;
+    animation-name: ds-marquee !important;
+    animation-duration: 30s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  div.ds-marquee-track[style] span[style] {
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
 }
 
 @media (max-width: 360px) {
