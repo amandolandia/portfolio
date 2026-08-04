@@ -200,15 +200,31 @@ header.site-nav-shell nav a.is-active[style] svg {
 
   header.site-nav-shell nav a[style] {
     width: 100% !important;
-    justify-content: space-between !important;
-    padding: 11px 12px !important;
+    justify-content: center !important;
+    padding: 11px 36px !important;
     border-radius: 16px !important;
     font-size: 14px !important;
+    position: relative !important;
+    text-align: center !important;
   }
 
   header.site-nav-shell nav a[style]:hover,
   header.site-nav-shell nav a.is-active[style] {
     background: var(--color-primary-wash) !important;
+  }
+
+  header.site-nav-shell nav a[style] svg {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+  }
+
+  header.site-nav-shell nav a[style] svg:first-child {
+    left: 18px !important;
+  }
+
+  header.site-nav-shell nav a[style] svg:last-child {
+    right: 18px !important;
   }
 
   .case-hero-safe[style] {
