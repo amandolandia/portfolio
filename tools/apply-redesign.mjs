@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-marty-artifacts-mobile";
+const assetVersion = "20260804-about-mobile";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -409,6 +409,16 @@ for (const page of pages) {
     html = html.replace(
       '<section style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">\n    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:44px">\n      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">\n        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">artefatos de design</p>',
       '<section data-screen-label="Artefatos" style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">\n    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:44px">\n      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">\n        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">artefatos de design</p>',
+    );
+  }
+  if (page.target === "curriculo/index.html") {
+    html = html.replace(
+      '<section style="position:relative;background:var(--gradient-brand);margin-top:-84px;padding-top:84px;overflow:hidden">',
+      '<section data-screen-label="Sobre Hero" style="position:relative;background:var(--gradient-brand);margin-top:-84px;padding-top:84px;overflow:hidden">',
+    );
+    html = html.replace(
+      '<section style="background:var(--color-bg);padding:clamp(64px,7vw,88px) var(--gutter)">\n    <div style="max-width:var(--container,1200px);margin:0 auto">\n      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 52px">experiência</p>',
+      '<section data-screen-label="Experiência" style="background:var(--color-bg);padding:clamp(64px,7vw,88px) var(--gutter)">\n    <div style="max-width:var(--container,1200px);margin:0 auto">\n      <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint);margin:0 0 52px">experiência</p>',
     );
   }
   mkdirSync(dirname(page.target), { recursive: true });
