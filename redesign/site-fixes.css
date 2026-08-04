@@ -240,20 +240,51 @@ header.site-nav-shell nav a.is-active[style] svg {
     overflow-wrap: anywhere;
   }
 
-  [style*="display:grid"][style*="grid-template-columns:"] {
+  [style*="display:grid"][style*="grid-template-columns:"],
+  [style*="display: grid"][style*="grid-template-columns:"],
+  [style*="display: grid"][style*="grid-template-columns:"] {
     grid-template-columns: 1fr !important;
   }
 
   [style*="display:grid"][style*="grid-template-columns:repeat(2,1fr)"],
   [style*="display:grid"][style*="grid-template-columns:repeat(3,1fr)"],
   [style*="display:grid"][style*="grid-template-columns:repeat(4,1fr)"],
-  [style*="display:grid"][style*="grid-template-columns:1fr 1fr"] {
+  [style*="display:grid"][style*="grid-template-columns:1fr 1fr"],
+  [style*="display: grid"][style*="grid-template-columns: repeat(2, 1fr)"],
+  [style*="display: grid"][style*="grid-template-columns: repeat(3, 1fr)"],
+  [style*="display: grid"][style*="grid-template-columns: repeat(4, 1fr)"],
+  [style*="display: grid"][style*="grid-template-columns: 1fr 1fr"] {
     grid-template-columns: 1fr !important;
   }
 
-  [style*="display:grid"][style*="grid-template-columns:130px 1fr 130px"] {
+  [style*="display:grid"][style*="grid-template-columns:130px 1fr 130px"],
+  [style*="display: grid"][style*="grid-template-columns: 130px 1fr 130px"] {
     grid-template-columns: 64px minmax(0, 1fr) 82px !important;
     gap: 8px !important;
+  }
+
+  [style*="display:grid"][style*="grid-template-columns:1fr auto 1fr auto"],
+  [style*="display: grid"][style*="grid-template-columns: 1fr auto 1fr auto"] {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  [style*="display:grid"][style*="grid-template-columns:1fr auto 1fr auto"] > div[style*="justify-content:center"],
+  [style*="display: grid"][style*="grid-template-columns: 1fr auto 1fr auto"] > div[style*="justify-content: center"] {
+    display: none !important;
+  }
+
+  [style*="display:grid"][style*="grid-template-columns:"] > *,
+  [style*="display: grid"][style*="grid-template-columns:"] > * {
+    min-width: 0 !important;
+  }
+
+  [style*="display:grid"][style*="grid-template-columns:"] article,
+  [style*="display: grid"][style*="grid-template-columns:"] article,
+  [style*="display:grid"][style*="grid-template-columns:"] > div,
+  [style*="display: grid"][style*="grid-template-columns:"] > div {
+    max-width: 100% !important;
   }
 
   [style*="display:flex"][style*="gap:clamp"],
