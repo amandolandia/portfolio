@@ -17,7 +17,7 @@
 
   const pageKey = () => {
     const current = normalize(window.location.href);
-    if (current.path.includes("/mai/") || current.path.includes("/marty/") || current.path.includes("/velocidade-quase-maxima/")) return "projetos";
+    if (current.path.includes("/projetos/") || current.path.includes("/mai/") || current.path.includes("/marty/") || current.path.includes("/velocidade-quase-maxima/")) return "projetos";
     if (current.path.includes("/curriculo/")) return "sobre";
     if (sectionKeys.includes(current.hash)) return current.hash;
 
@@ -61,11 +61,13 @@
   };
 
   const normalizeNavHref = (link, key) => {
+    const current = normalize(window.location.href);
     const onHome = !!document.getElementById("projetos");
+    const onProjectsPage = current.path.includes("/projetos/");
     const root = onHome ? "" : "../";
     const targets = {
       home: onHome ? "./" : "../",
-      projetos: `${root}#projetos`,
+      projetos: onProjectsPage ? "./" : `${root}#projetos`,
       publicacoes: `${root}#publicacoes`,
       sobre: `${root}#sobre`,
       contato: `${root}#contato`,

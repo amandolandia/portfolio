@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-case-hero-spacing";
+const assetVersion = "20260804-projects-catalog";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -161,6 +161,158 @@ function patchCommon(html, { prefix, title, description, target }) {
   return html;
 }
 
+function navMarkup(prefix = "../") {
+  const home = prefix === "./" ? "./" : "../";
+  return `
+      <div style="display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,26px);padding:0">
+        <a href="${home}" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">home</a>
+        <a href="./" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">projetos</a>
+        <a href="${home}#publicacoes" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">publicações</a>
+        <a href="${home}#sobre" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">sobre</a>
+        <a href="${home}#contato" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">contato</a>
+      </div>`;
+}
+
+function projectCard({ href, category, title, description, images, alt, bg = "linear-gradient(180deg,#fff 0%,#f8f8fb 100%)" }) {
+  return `
+        <article style="border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);transition:transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out);display:flex;flex-direction:column">
+          <div style="padding:24px 28px 20px;display:flex;flex-direction:column;gap:10px">
+            <span style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-accent)">${category}</span>
+            <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:400;line-height:1.12;letter-spacing:-0.02em;color:var(--text-strong);margin:0">${title}</h2>
+            <p style="font-family:var(--font-sans);font-size:var(--text-sm);line-height:1.6;color:var(--text-muted);margin:0">${description}</p>
+            <a href="${href}" style="display:inline-flex;align-items:center;gap:7px;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:600;color:var(--color-primary);text-decoration:none;white-space:nowrap;padding-top:4px">Ver projeto <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <div style="flex:1;min-height:240px;position:relative;overflow:hidden;padding-top:28px;background:${bg}">
+            ${images}
+          </div>
+        </article>`;
+}
+
+function projectsCatalogPage() {
+  const prefix = "../redesign";
+  const cards = [
+    projectCard({
+      href: "../mai/",
+      category: "Design conversacional",
+      title: "Mai, do AprendiZAP Encceja",
+      description: "Chatbot para WhatsApp que orienta parceiros iFood em uma jornada educacional simples, humana e acessível.",
+      bg: "linear-gradient(180deg,#fff 0%,#F3FAF7 100%)",
+      images: '<img src="../redesign/uploads/mai2.png" alt="Mai — AprendiZAP Encceja WhatsApp bot" style="position:absolute;top:22px;left:50%;transform:translateX(-50%) rotate(2deg);width:min(235px,72%);height:auto;display:block;border-radius:18px;filter:drop-shadow(0 18px 36px rgba(0,0,0,.20))">',
+    }),
+    projectCard({
+      href: "../marty/",
+      category: "Design conversacional",
+      title: "Marty",
+      description: "Assistente virtual para a Campus Party Nordeste 2024, criado para responder dúvidas no WhatsApp com clareza e contexto.",
+      images: '<img src="../redesign/uploads/marty4.png" alt="" aria-hidden="true" style="position:absolute;width:62%;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.14);transform:rotate(-4deg);transform-origin:top left;top:28px;left:10%;object-fit:cover;object-position:top;z-index:1"><img src="../redesign/uploads/marty5.png" alt="Marty — Campus Party Nordeste bot" style="position:absolute;width:62%;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.32);transform:rotate(4deg);transform-origin:top right;top:28px;right:8%;object-fit:cover;object-position:top;z-index:2">',
+    }),
+    projectCard({
+      href: "../velocidade-quase-maxima/",
+      category: "Produto digital",
+      title: "Velocidade quase máxima",
+      description: "Web app para acompanhar ranking, calendário e perfis de pilotos em campeonato amador de kart.",
+      images: '<img src="../redesign/uploads/vqm-ranking.png" alt="" aria-hidden="true" style="position:absolute;width:58%;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.14);transform:rotate(-4deg);transform-origin:top left;top:24px;left:9%;object-fit:cover;object-position:top;z-index:1"><img src="../redesign/uploads/vqm-perfil.png" alt="Velocidade quase máxima — telas de temporada e perfil do piloto" style="position:absolute;width:58%;border-radius:18px;box-shadow:0 12px 36px rgba(0,0,0,.26);transform:rotate(4deg);transform-origin:top right;top:24px;right:7%;object-fit:cover;object-position:top;z-index:2">',
+    }),
+  ].join("\n");
+
+  return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projetos | Amanda Gomes</title>
+<meta name="description" content="Catálogo de projetos de Amanda Gomes em design de produto, interfaces conversacionais e experiência do usuário.">
+<link rel="icon" href="${prefix}/uploads/amandaprofile2.webp">
+<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/fonts/fonts.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/colors.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/typography.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/spacing.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/effects.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/animations.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/base.css">
+<link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/styles.css">
+<link rel="stylesheet" href="${prefix}/site-fixes.css?v=${assetVersion}">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { width: 100%; margin: 0; padding: 0; background: var(--color-bg); overflow-x: hidden; }
+  main { overflow: hidden; }
+  .projects-catalog-hero[style] { margin-top: 0 !important; padding-top: 128px !important; padding-bottom: 80px !important; }
+  .projects-catalog-hero > div:last-child[style] { max-width: min(var(--container), calc(100vw - (var(--gutter) * 2))) !important; }
+  .catalog-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .catalog-card-grid article { width: 100%; min-width: 0; max-width: 100%; }
+  .catalog-card-grid article > div:first-child { min-width: 0; }
+  .catalog-card-grid article h2,
+  .catalog-card-grid article p { max-width: 100%; white-space: normal !important; overflow-wrap: break-word; }
+  .catalog-card-grid article:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  @media (max-width: 980px) { .catalog-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .projects-catalog-hero[style] { padding-top: 104px !important; padding-bottom: 56px !important; }
+    .projects-catalog-hero h1[style] { width: 100%; max-width: 100% !important; font-size: clamp(34px, 11vw, 42px) !important; overflow-wrap: anywhere; }
+    .projects-catalog-hero h1 .catalog-title-line { display: block; }
+    .projects-catalog-hero p[style] { width: min(100%, 30rem); max-width: 100% !important; overflow-wrap: break-word; }
+    .catalog-card-grid { grid-template-columns: minmax(0, 1fr); }
+    .catalog-card-grid article p,
+    .catalog-card-grid article h2 { overflow-wrap: anywhere; }
+  }
+</style>
+</head>
+<body>
+<div style="background:var(--color-bg);min-height:100vh;font-family:var(--font-sans)">
+  <header style="position:sticky;top:0;z-index:100;padding:16px var(--gutter)">
+    <nav style="display:flex;justify-content:center">${navMarkup("../")}</nav>
+  </header>
+
+  <main>
+    <section class="projects-catalog-hero" style="position:relative;padding:0 var(--gutter) 72px;background:linear-gradient(140deg,#EAF0FF 0%,#F3F6FE 40%,#FDF4F0 100%);margin-top:0;padding-top:112px;display:flex;flex-direction:column;justify-content:center">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+        <div style="position:absolute;top:-120px;right:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 11%,transparent) 0%,transparent 65%)"></div>
+        <div style="position:absolute;bottom:-60px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 9%,transparent) 0%,transparent 65%)"></div>
+      </div>
+      <div style="max-width:var(--container);margin:0 auto;width:100%;position:relative;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
+        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent);margin:0">projetos</p>
+        <h1 style="font-family:var(--font-display);font-size:clamp(42px,6vw,76px);line-height:1.04;letter-spacing:-0.025em;color:var(--ink-900);margin:0;max-width:780px"><span class="catalog-title-line">Catálogo de</span> <span class="catalog-title-line">projetos.</span></h1>
+        <p style="font-family:var(--font-sans);font-size:clamp(15px,1.5vw,19px);color:var(--ink-500);line-height:1.65;max-width:620px;margin:0">Uma visão geral dos cases de produto, design conversacional e experiências digitais.</p>
+      </div>
+    </section>
+
+    <section style="padding:var(--section-y) var(--gutter)">
+      <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:28px">
+        <div class="catalog-card-grid">
+${cards}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" style="padding:var(--section-y) var(--gutter);background:var(--color-bg);position:relative;z-index:2">
+    <div style="max-width:var(--container);margin:0 auto;border-radius:var(--radius-2xl);overflow:hidden;border:1px solid var(--border)">
+      <div style="padding:64px 72px;display:flex;gap:80px;align-items:center">
+        <div style="flex:1;display:flex;flex-direction:column;gap:20px">
+          <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-accent)">contato</div>
+          <div style="font-family:var(--font-display);font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-0.022em;color:var(--text-strong)">Vamos conversar?</div>
+          <p style="font-family:var(--font-sans);font-size:var(--text-base);line-height:1.6;color:var(--text-muted);margin:0;max-width:40ch">Tem um problema complexo precisando virar uma experiência mais clara?</p>
+          <a href="mailto:contato@amandagomes.design" style="display:inline-flex;width:max-content;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-pill);background:var(--color-primary);color:#fff;text-decoration:none;font-family:var(--font-sans);font-size:var(--text-base);font-weight:700;padding:14px 22px;box-shadow:var(--shadow-sm)">Entrar em contato</a>
+        </div>
+        <div style="flex:none;width:1px;height:180px;background:var(--border)"></div>
+        <div style="flex:none;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+          <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">Me encontre também</div>
+          <div style="display:flex;gap:10px">
+            <a href="${linkedinUrl}" target="_blank" rel="noreferrer" aria-label="LinkedIn" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">in</a>
+            <a href="${behanceUrl}" target="_blank" rel="noreferrer" aria-label="Behance" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">Bē</a>
+          </div>
+        </div>
+      </div>
+      <div style="padding:18px 72px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:var(--font-sans);font-size:13px;color:var(--text-muted)">© 2026 Amanda Gomes.</div>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>`;
+}
+
 for (const page of pages) {
   let html = readFileSync(page.source, "utf8");
   html = patchCommon(html, page);
@@ -197,7 +349,26 @@ for (const page of pages) {
 
       <!-- see all -->`,
     );
+    html = html.replace(
+      `<div style="display:flex;justify-content:center" class="ds-reveal">
+        <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="soft" size="md" hint-size="auto,44px">{{ t.projectsAllCta }}</x-import>
+      </div>`,
+      `<a href="projetos/" style="display:flex;justify-content:center;text-decoration:none" class="ds-reveal">
+        <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="soft" size="md" hint-size="auto,44px">{{ t.projectsAllCta }}</x-import>
+      </a>`,
+    );
+    html = html.replace(
+      `      <!-- see all — same DS Button as projects -->
+      <div style="display:flex;justify-content:center">
+        <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="soft" size="md" hint-size="auto,44px">{{ t.pubAllCta }}</x-import>
+      </div>
+`,
+      "",
+    );
   }
   mkdirSync(dirname(page.target), { recursive: true });
   writeFileSync(page.target, html);
 }
+
+mkdirSync("projetos", { recursive: true });
+writeFileSync("projetos/index.html", projectsCatalogPage());

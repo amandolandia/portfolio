@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Amanda Gomes, com projetos, pesquisa e design de produtos digitais.">
 <link rel="icon" href="redesign/uploads/amandaprofile2.webp">
 <script src="redesign/support.js"></script>
-<script src="redesign/menu-scroll.js?v=20260804-case-hero-spacing" defer></script>
+<script src="redesign/menu-scroll.js?v=20260804-projects-catalog" defer></script>
 </head>
 <body>
 <x-dc>
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/animations.css">
 <link rel="stylesheet" href="redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/base.css">
 <link rel="stylesheet" href="redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/styles.css">
-<link rel="stylesheet" href="redesign/site-fixes.css?v=20260804-case-hero-spacing">
+<link rel="stylesheet" href="redesign/site-fixes.css?v=20260804-projects-catalog">
 <script src="redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/_ds_bundle.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -199,9 +199,9 @@
       </div>
 
       <!-- see all -->
-      <div style="display:flex;justify-content:center" class="ds-reveal">
+      <a href="projetos/" style="display:flex;justify-content:center;text-decoration:none" class="ds-reveal">
         <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="soft" size="md" hint-size="auto,44px">{{ t.projectsAllCta }}</x-import>
-      </div>
+      </a>
 
     </div>
   </section>
@@ -225,10 +225,6 @@
         </div>
         <div style="flex:1;font-family:var(--font-display);font-size:clamp(16px,1.8vw,22px);line-height:1.2;color:var(--text-strong)">{{ t.pubArticleTitle }}</div>
         <a href="https://www.proceedings.blucher.com.br/article-details/cartografias-de-resistncia-mapeamento-de-iniciativas-decoloniais-digitais-no-brasil-por-meio-do-design-da-informao-40180" target="_blank" rel="noreferrer" style="flex:none;display:inline-flex;align-items:center;gap:7px;font-family:var(--font-sans);font-size:var(--text-sm);font-weight:600;color:var(--color-primary);text-decoration:none;white-space:nowrap">{{ t.pubCta }} <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></a>
-      </div>
-      <!-- see all — same DS Button as projects -->
-      <div style="display:flex;justify-content:center">
-        <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="soft" size="md" hint-size="auto,44px">{{ t.pubAllCta }}</x-import>
       </div>
     </div>
   </section>
