@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-site-i18n";
+const assetVersion = "20260804-site-i18n-2";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -96,7 +96,7 @@ function patchCommon(html, { prefix, title, description, target }) {
   html = html.replace('<html>', '<html lang="pt-BR">');
   html = html.replace(
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n<script src="./support.js"></script>',
-    `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<meta name="description" content="${description}">\n<link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">\n<script src="${prefix}/support.js"></script>\n<script src="${prefix}/i18n.js?v=${assetVersion}" defer></script>\n<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>`,
+    `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<meta name="description" content="${description}">\n<link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">\n<script src="${prefix}/i18n.js?v=${assetVersion}"></script>\n<script src="${prefix}/support.js"></script>\n<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>`,
   );
   html = html.replaceAll("_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37", `${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37`);
   html = html.replace(
@@ -252,7 +252,7 @@ function projectsCatalogPage() {
 <title>Projetos | Amanda Gomes</title>
 <meta name="description" content="Catálogo de projetos de Amanda Gomes em design de produto, interfaces conversacionais e experiência do usuário.">
 <link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">
-<script src="${prefix}/i18n.js?v=${assetVersion}" defer></script>
+<script src="${prefix}/i18n.js?v=${assetVersion}"></script>
 <script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>
 <link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/fonts/fonts.css">
 <link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/colors.css">
