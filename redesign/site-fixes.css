@@ -511,6 +511,29 @@ header.site-nav-shell nav a.is-active[style] svg {
     position: static !important;
   }
 
+  section[data-screen-label="Aprendizados"] > div[style] {
+    flex-direction: column !important;
+    gap: 28px !important;
+  }
+
+  section[data-screen-label="Aprendizados"] > div[style] > div[style] {
+    width: 100% !important;
+    flex: none !important;
+    min-width: 0 !important;
+  }
+
+  section[data-screen-label="Aprendizados"] > div[style] > div:nth-child(2) > div[style] {
+    display: grid !important;
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: flex-start !important;
+    column-gap: 14px !important;
+    row-gap: 10px !important;
+  }
+
+  section[data-screen-label="Aprendizados"] > div[style] > div:nth-child(2) > div[style] > div:last-child {
+    min-width: 0 !important;
+  }
+
   [style*="flex:none;width:1px;height:180px"] {
     width: 100% !important;
     height: 1px !important;
@@ -543,5 +566,11 @@ header.site-nav-shell nav a.is-active[style] svg {
   [style*="font-size:11px"][style*="letter-spacing:0.16em"],
   [style*="font-size:11px"][style*="letter-spacing:0.14em"] {
     letter-spacing: 0.08em !important;
+  }
+}
+
+@media (max-width: 360px) {
+  section[data-screen-label="Aprendizados"] > div[style] > div:nth-child(2) > div[style] {
+    grid-template-columns: 1fr !important;
   }
 }
