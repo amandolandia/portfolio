@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-home-card-tokens";
+const assetVersion = "20260804-footer-cta";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -38,7 +38,11 @@ const pages = [
       [/p2Desc: 'Unofficial virtual assistant for Campus Party Nordeste 2024, built for WhatsApp.'/g, "p2Desc: 'Virtual assistant for Campus Party Nordeste 2024, designed for WhatsApp.'"],
       [/p3Desc: 'Energy management app that turns complex decisions into simple, pleasant choices.'/g, "p3Desc: 'Web app for tracking rankings, race calendars and driver profiles in an amateur karting championship.'"],
       [/bioText: "Product Designer at CESAR, MSc student at UFPE. I create web, mobile and conversational products grounded in real research, arriving at interfaces people actually understand."/g, "bioText: 'Product Designer at CESAR and MSc student at UFPE. I design web, mobile and conversational products grounded in real research, turning complexity into interfaces people can understand.'"],
-      [/contactSub: "That's my favourite kind. Tell me about it."/g, "contactSub: 'That is my favorite kind. Tell me about it.'"],
+      [/contactTitle: 'Tem um problema que vale resolver\?'/g, "contactTitle: 'Vamos conversar?'"],
+      [/contactSub: 'Esse é o meu tipo favorito\. Me conta\.'/g, "contactSub: 'Me conta no que você está trabalhando.'"],
+      [/contactTitle: 'Got a problem worth solving\?'/g, "contactTitle: 'Let\\'s talk?'"],
+      [/contactSub: "That's my favourite kind\. Tell me about it\."/g, "contactSub: 'Tell me what you are working on.'"],
+      [/contactSub: 'That is my favorite kind\. Tell me about it\.'/g, "contactSub: 'Tell me what you are working on.'"],
       [/setLang: l => this\.setState\(\{ lang: l \}\),/g, `setLang: l => {
         const nextLang = typeof l === 'string' ? l : l?.target?.value || l?.id || 'pt';
         this._currentT = content[nextLang] || content.pt;
@@ -143,6 +147,20 @@ function patchCommon(html, { prefix, title, description, target }) {
   html = html.replaceAll(
     ">App de gestão energética que transforma decisões complexas em escolhas simples.</p>",
     ">Web app para acompanhar ranking, calendário e perfis de pilotos em campeonato amador de kart.</p>",
+  );
+  html = html.replaceAll(">Tem um problema que vale resolver?</div>", ">Vamos conversar?</div>");
+  html = html.replaceAll(">Esse é o meu tipo favorito. Me conta.</p>", ">Me conta no que você está trabalhando.</p>");
+  html = html.replaceAll(
+    '<x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="../#contato" hint-size="auto,52px">Enviar email</x-import>',
+    '<x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="mailto:contato@amandagomes.design" hint-size="auto,52px">Enviar email</x-import>',
+  );
+  html = html.replaceAll(
+    '<x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="#contato" hint-size="auto,52px">Enviar email</x-import>',
+    '<x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="mailto:contato@amandagomes.design" hint-size="auto,52px">Enviar email</x-import>',
+  );
+  html = html.replaceAll(
+    '<x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" hint-size="auto,52px">Enviar email</x-import>',
+    '<x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="mailto:contato@amandagomes.design" hint-size="auto,52px">Enviar email</x-import>',
   );
   html = relinkProjectCard(html, "Marty", "../marty/");
   html = relinkProjectCard(html, "Velocidade quase máxima", "../velocidade-quase-maxima/");
@@ -294,8 +312,8 @@ ${cards}
         <div style="flex:1;display:flex;flex-direction:column;gap:20px">
           <div style="font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--color-accent)">contato</div>
           <div style="font-family:var(--font-display);font-size:clamp(28px,3.4vw,48px);line-height:1.08;letter-spacing:-0.022em;color:var(--text-strong)">Vamos conversar?</div>
-          <p style="font-family:var(--font-sans);font-size:var(--text-base);line-height:1.6;color:var(--text-muted);margin:0;max-width:40ch">Tem um problema complexo precisando virar uma experiência mais clara?</p>
-          <a href="mailto:contato@amandagomes.design" style="display:inline-flex;width:max-content;align-items:center;justify-content:center;gap:8px;border-radius:var(--radius-pill);background:var(--color-primary);color:#fff;text-decoration:none;font-family:var(--font-sans);font-size:var(--text-base);font-weight:700;padding:14px 22px;box-shadow:var(--shadow-sm)">Entrar em contato</a>
+          <p style="font-family:var(--font-sans);font-size:var(--text-base);line-height:1.6;color:var(--text-muted);margin:0;max-width:40ch">Me conta no que você está trabalhando.</p>
+          <x-import component-from-global-scope="DesignSystem_c55586.Button" variant="primary" size="lg" href="mailto:contato@amandagomes.design" hint-size="auto,52px">Enviar email</x-import>
         </div>
         <div style="flex:none;width:1px;height:180px;background:var(--border)"></div>
         <div style="flex:none;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
