@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-footer-cta";
+const assetVersion = "20260804-site-i18n";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -96,7 +96,7 @@ function patchCommon(html, { prefix, title, description, target }) {
   html = html.replace('<html>', '<html lang="pt-BR">');
   html = html.replace(
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n<script src="./support.js"></script>',
-    `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<meta name="description" content="${description}">\n<link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">\n<script src="${prefix}/support.js"></script>\n<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>`,
+    `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<meta name="description" content="${description}">\n<link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">\n<script src="${prefix}/support.js"></script>\n<script src="${prefix}/i18n.js?v=${assetVersion}" defer></script>\n<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>`,
   );
   html = html.replaceAll("_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37", `${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37`);
   html = html.replace(
@@ -142,6 +142,7 @@ function patchCommon(html, { prefix, title, description, target }) {
   html = html.replaceAll(`href="${home}" aria-label="Behance"`, `href="${behanceUrl}" target="_blank" rel="noreferrer" aria-label="Behance"`);
   html = html.replaceAll('href="#" aria-label="LinkedIn"', `href="${linkedinUrl}" target="_blank" rel="noreferrer" aria-label="LinkedIn"`);
   html = html.replaceAll('href="#" aria-label="Behance"', `href="${behanceUrl}" target="_blank" rel="noreferrer" aria-label="Behance"`);
+  html = html.replaceAll('<x-import component-from-global-scope="DesignSystem_c55586.LangSwitch" value="pt" hint-size="auto,44px"></x-import>', '<x-import component-from-global-scope="DesignSystem_c55586.LangSwitch" value="{{ lang }}" on-change="{{ setLang }}" hint-size="auto,44px"></x-import>');
   html = html.replaceAll("<!-- Ecotracker -->", "<!-- Velocidade Quase Máxima -->");
   html = html.replaceAll(">Ecotracker</h3>", ">Velocidade quase máxima</h3>");
   html = html.replaceAll(
@@ -164,6 +165,14 @@ function patchCommon(html, { prefix, title, description, target }) {
   );
   html = relinkProjectCard(html, "Marty", "../marty/");
   html = relinkProjectCard(html, "Velocidade quase máxima", "../velocidade-quase-maxima/");
+  html = html.replaceAll("state = { lang: 'pt',", "state = { lang: window.PortfolioI18n?.getInitialLang?.() || 'pt',");
+  html = html.replaceAll("state = { scrolled: false, activeNav: 'projetos', lang: 'pt' };", "state = { scrolled: false, activeNav: 'projetos', lang: window.PortfolioI18n?.getInitialLang?.() || 'pt' };");
+  html = html.replaceAll("state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: 'pt' };", "state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: window.PortfolioI18n?.getInitialLang?.() || 'pt' };");
+  html = html.replaceAll("setLang: (id) => this.setState({ lang: id }),", "setLang: (id) => { const nextLang = window.PortfolioI18n?.normalizeLang?.(id) || id; window.PortfolioI18n?.setLang?.(nextLang); this.setState({ lang: nextLang }); },");
+  html = html.replace(
+    "class Component extends DCLogic {\n  renderVals() {",
+    "class Component extends DCLogic {\n  state = { lang: window.PortfolioI18n?.getInitialLang?.() || 'pt' };\n\n  renderVals() {",
+  );
 
   if (!isRoot && target !== "curriculo/index.html") {
     html = html.replace(
@@ -243,6 +252,7 @@ function projectsCatalogPage() {
 <title>Projetos | Amanda Gomes</title>
 <meta name="description" content="Catálogo de projetos de Amanda Gomes em design de produto, interfaces conversacionais e experiência do usuário.">
 <link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">
+<script src="${prefix}/i18n.js?v=${assetVersion}" defer></script>
 <script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>
 <link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/fonts/fonts.css">
 <link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/colors.css">
@@ -322,6 +332,10 @@ ${cards}
             <a href="${linkedinUrl}" target="_blank" rel="noreferrer" aria-label="LinkedIn" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">in</a>
             <a href="${behanceUrl}" target="_blank" rel="noreferrer" aria-label="Behance" style="width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border-strong);display:inline-flex;align-items:center;justify-content:center;color:var(--text-body);font-family:var(--font-mono);font-size:11px;font-weight:700;text-decoration:none">Bē</a>
           </div>
+          <div class="portfolio-lang-switch" role="group" aria-label="Idioma" style="display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);border-radius:var(--radius-pill);padding:4px;background:var(--color-surface);box-shadow:var(--shadow-sm)">
+            <button type="button" data-lang-choice="pt" style="border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-500);font-family:var(--font-sans);font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer">PT</button>
+            <button type="button" data-lang-choice="en" style="border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-500);font-family:var(--font-sans);font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer">EN</button>
+          </div>
         </div>
       </div>
       <div style="padding:18px 72px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
@@ -349,7 +363,10 @@ for (const page of pages) {
       'style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="ds-reveal"',
       'style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="ds-reveal project-card-grid-mobile"',
     );
+    html = html.replace("state = { lang: 'pt',", "state = { lang: window.PortfolioI18n?.getInitialLang?.() || 'pt',");
     html = html.replace("const h1 = makeHover('var(--shadow-xl)');", "const h1 = makeHover();");
+    html = html.replace("const lang = this.state.lang || 'pt';", "const lang = this.state.lang || window.PortfolioI18n?.getInitialLang?.() || 'pt';");
+    html = html.replace("const nextLang = typeof l === 'string' ? l : l?.target?.value || l?.id || 'pt';", "const nextLang = window.PortfolioI18n?.normalizeLang?.(l) || 'pt';\n        window.PortfolioI18n?.setLang?.(nextLang);");
     html = html.replace(
       'style="display:flex;align-items:center;gap:40px;padding:24px 32px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)"',
       'class="publication-card-mobile" style="display:flex;align-items:center;gap:40px;padding:24px 32px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)"',

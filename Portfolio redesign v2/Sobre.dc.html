@@ -195,9 +195,13 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
+  state = { lang: window.PortfolioI18n?.getInitialLang?.() || 'pt' };
+
   renderVals() {
     return {
-      skills: ["Product Design", "Pesquisa de Usuário", "UX Writing", "Chatbots", "Design Systems", "Estratégia de Produto", "Mobile", "Web"]
+      skills: ["Product Design", "Pesquisa de Usuário", "UX Writing", "Chatbots", "Design Systems", "Estratégia de Produto", "Mobile", "Web"],
+      lang: this.state.lang,
+      setLang: (id) => { const nextLang = window.PortfolioI18n?.normalizeLang?.(id) || id; window.PortfolioI18n?.setLang?.(nextLang); this.setState({ lang: nextLang }); }
     };
   }
 }

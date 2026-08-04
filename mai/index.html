@@ -7,7 +7,8 @@
 <meta name="description" content="Case Mai, do AprendiZAP Encceja.">
 <link rel="icon" href="../redesign/favicon-star.svg" type="image/svg+xml">
 <script src="../redesign/support.js"></script>
-<script src="../redesign/menu-scroll.js?v=20260804-footer-cta" defer></script>
+<script src="../redesign/i18n.js?v=20260804-site-i18n" defer></script>
+<script src="../redesign/menu-scroll.js?v=20260804-site-i18n" defer></script>
 </head>
 <body>
 <x-dc>
@@ -20,7 +21,7 @@
   <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/animations.css">
   <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/base.css">
   <link rel="stylesheet" href="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/styles.css">
-<link rel="stylesheet" href="../redesign/site-fixes.css?v=20260804-footer-cta">
+<link rel="stylesheet" href="../redesign/site-fixes.css?v=20260804-site-i18n">
   <script src="../redesign/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/_ds_bundle.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -406,7 +407,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
 class Component extends DCLogic {
-  state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: 'pt' };
+  state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: window.PortfolioI18n?.getInitialLang?.() || 'pt' };
 
   componentDidMount() {
     this._onScroll = () => {
@@ -729,7 +730,7 @@ class Component extends DCLogic {
       nav,
       jornadasSection,
       lang: this.state.lang,
-      setLang: (id) => this.setState({ lang: id }),
+      setLang: (id) => { const nextLang = window.PortfolioI18n?.normalizeLang?.(id) || id; window.PortfolioI18n?.setLang?.(nextLang); this.setState({ lang: nextLang }); },
       sp1: 0, sp2: 1.1, sp3: 0.6,
     };
   }
