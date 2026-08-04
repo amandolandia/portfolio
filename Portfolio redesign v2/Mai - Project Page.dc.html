@@ -138,7 +138,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:3px">
             <p style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Marcos</p>
-            <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">28 ANOS · ENTREGADOR PARCEIRO IFOOD</p>
+            <p data-i18n-pt="28 ANOS · ENTREGADOR PARCEIRO IFOOD" data-i18n-en="28 YEARS OLD · IFOOD COURIER PARTNER" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">28 ANOS · ENTREGADOR PARCEIRO IFOOD</p>
           </div>
           <div style="height:1px;background:rgba(43,58,130,.12)"></div>
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -160,7 +160,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:3px">
             <p style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Carla</p>
-            <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">35 ANOS · DONA DE RESTAURANTE</p>
+            <p data-i18n-pt="35 ANOS · DONA DE RESTAURANTE" data-i18n-en="35 YEARS OLD · RESTAURANT OWNER" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">35 ANOS · DONA DE RESTAURANTE</p>
           </div>
           <div style="height:1px;background:rgba(43,58,130,.10)"></div>
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -182,7 +182,7 @@
           </div>
           <div style="display:flex;flex-direction:column;gap:3px">
             <p style="font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--ink-900);margin:0">Rafael</p>
-            <p style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">32 anos · Usuário iniciante</p>
+            <p data-i18n-pt="32 anos · Usuário iniciante" data-i18n-en="32 YEARS OLD · BEGINNER USER" style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-500);margin:0">32 anos · Usuário iniciante</p>
           </div>
           <div style="height:1px;background:rgba(43,58,130,.10)"></div>
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -255,8 +255,8 @@
   <section style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">
     <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:36px">
       <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">
-        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">core conversa · game</p>
-        <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Funcionalidades.</h2>
+        <p data-i18n-pt="fluxo conversacional" data-i18n-en="conversational flow" style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">fluxo conversacional</p>
+        <h2 data-i18n-pt="Funcionalidades." data-i18n-en="Features." style="font-family:var(--font-display);font-size:clamp(28px,3.2vw,44px);line-height:1.06;letter-spacing:-0.022em;color:var(--ink-900);margin:0">Funcionalidades.</h2>
         <p style="font-family:var(--font-sans);font-size:clamp(14px,1.3vw,17px);color:var(--ink-400);line-height:1.6;max-width:52ch;margin:0">Recursos desenhados para guiar a entrada, validar informações e concluir a inscrição.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px" class="ds-reveal">
@@ -409,6 +409,11 @@ class Component extends DCLogic {
       if (s !== this.state.scrolled) this.setState({ scrolled: s });
     };
     window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onLangChange = (event) => {
+      const nextLang = window.PortfolioI18n?.normalizeLang?.(event.detail?.lang) || event.detail?.lang || 'pt';
+      if (nextLang !== this.state.lang) this.setState({ lang: nextLang });
+    };
+    window.addEventListener('portfolio:langchange', this._onLangChange);
 
     const obs = new IntersectionObserver(
       entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } }),
@@ -421,6 +426,7 @@ class Component extends DCLogic {
   componentWillUnmount() {
     if (this._obs) this._obs.disconnect();
     if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
+    if (this._onLangChange) window.removeEventListener('portfolio:langchange', this._onLangChange);
   }
 
   renderVals() {
@@ -456,6 +462,9 @@ class Component extends DCLogic {
       'Ensino médio': 'High school',
       'Confirmação de vínculo': 'Connection check',
       'Registro & escolha': 'Registration & choice',
+      'PERFIL': 'PROFILE',
+      'TUTORIA': 'TUTORING',
+      'RESPOSTA': 'ANSWER',
       'Antes de começar': 'Before starting',
       'Questão': 'Question',
       'Feedback': 'Feedback',

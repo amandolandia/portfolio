@@ -54,6 +54,7 @@
     "Pesquisa": "Research",
     "Estrutura": "Structure",
     "Conversa": "Conversation",
+    "fluxo conversacional": "conversational flow",
     "Funcionalidades.": "Features.",
     "fluxogramas": "flowcharts",
     "Jornadas principais.": "Main journeys.",
@@ -83,6 +84,9 @@
     "Três perfis orientaram as decisões de linguagem, fluxo e suporte ao longo da experiência.": "Three profiles guided language, flow and support decisions throughout the experience.",
     "Contexto": "Context",
     "Necessidades": "Needs",
+    "28 ANOS · ENTREGADOR PARCEIRO IFOOD": "28 YEARS OLD · IFOOD COURIER PARTNER",
+    "35 ANOS · DONA DE RESTAURANTE": "35 YEARS OLD · RESTAURANT OWNER",
+    "32 anos · Usuário iniciante": "32 YEARS OLD · BEGINNER USER",
     "Trabalha como entregador há 4 anos. Quer concluir o ensino médio para ter mais oportunidades, mas nunca soube como.": "Has worked as a courier for 4 years. Wants to finish high school to access more opportunities, but never knew how.",
     "Falta de tempo para buscar oportunidades": "Lack of time to look for opportunities",
     "Desconhecimento de programas gratuitos": "Unaware of free programs",
@@ -391,6 +395,15 @@
     });
   }
 
+  function translateExplicitNodes(lang) {
+    document.querySelectorAll("[data-i18n-pt][data-i18n-en]").forEach((el) => {
+      const next = lang === "en" ? el.dataset.i18nEn : el.dataset.i18nPt;
+      if (typeof next === "string" && normalizeText(el.textContent) !== normalizeText(next)) {
+        el.textContent = next;
+      }
+    });
+  }
+
   function applyTranslations(lang = getInitialLang()) {
     const nextLang = normalizeLang(lang);
     document.documentElement.lang = nextLang === "pt" ? "pt-BR" : "en";
@@ -405,6 +418,7 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach((node) => translateTextNode(node, nextLang));
+    translateExplicitNodes(nextLang);
     translateAttributes(nextLang);
     updateStaticSwitches(nextLang);
   }
