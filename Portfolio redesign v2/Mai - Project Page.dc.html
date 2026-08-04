@@ -401,7 +401,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
 class Component extends DCLogic {
-  state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: 'pt' };
+  state = { scrolled: false, activeJourney: 'entregadores', activeNav: 'projetos', activeBranch: 'simulado', lang: window.PortfolioI18n?.getInitialLang?.() || 'pt' };
 
   componentDidMount() {
     this._onScroll = () => {
@@ -425,6 +425,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const h = React.createElement;
+    const lang = window.PortfolioI18n?.normalizeLang?.(this.state.lang) || this.state.lang || 'pt';
 
     // tiny *bold* / _italic_ formatter for the chat copy
     const fmt = (text) => {
@@ -442,7 +443,107 @@ class Component extends DCLogic {
       return parts;
     };
 
-    const JOURNEYS = {
+    const FLOW_TRANSLATIONS = {
+      'Entregadores': 'Couriers',
+      'Restaurantes': 'Restaurants',
+      'Sem link de origem': 'No source link',
+      'O entregador parceiro confirma o vínculo e escolhe como estudar: simulados ou tutoria por IA.': 'The courier confirms their connection and chooses how to study: practice tests or AI tutoring.',
+      'O dono ou funcionário confirma se a loja está no iFood; havendo CNPJ, a Mai valida antes de seguir para os estudos.': 'The owner or employee confirms whether the store is on iFood; when there is a CNPJ, Mai validates it before moving into study.',
+      'Quem chega sem link não fica sem caminho: a Mai descobre o vínculo na própria conversa e conduz cada perfil até a Tutoria.': 'People who arrive without a link still have a path: Mai identifies the connection in the conversation and guides each profile to tutoring.',
+      'Fluxo': 'Flow',
+      'Saudação & onboarding': 'Greeting & onboarding',
+      'Privacidade': 'Privacy',
+      'Ensino médio': 'High school',
+      'Confirmação de vínculo': 'Connection check',
+      'Registro & escolha': 'Registration & choice',
+      'Antes de começar': 'Before starting',
+      'Questão': 'Question',
+      'Feedback': 'Feedback',
+      'Resultado': 'Result',
+      'Como usar': 'How to use it',
+      'Resposta da IA': 'AI answer',
+      'Convite ao simulado': 'Practice test prompt',
+      'Loja no iFood?': 'Store on iFood?',
+      'Coleta do CNPJ': 'CNPJ collection',
+      'CNPJ não encontrado': 'CNPJ not found',
+      'Registro & oferta': 'Registration & offer',
+      'Tipo de parceria': 'Partnership type',
+      'Registro': 'Registration',
+      'Oferta da Tutoria': 'Tutoring offer',
+      'Segue para a Tutoria': 'Moves to tutoring',
+      'CONSENTIMENTO': 'CONSENT',
+      'VÍNCULO': 'CONNECTION',
+      'RAMIFICAÇÃO': 'BRANCHING',
+      'SIMULADO': 'PRACTICE TEST',
+      'QUESTÃO 1/20': 'QUESTION 1/20',
+      'CORREÇÃO': 'CORRECTION',
+      'DESFECHO': 'OUTCOME',
+      'COLETA': 'COLLECTION',
+      'ERRO ACOLHEDOR': 'SOFT ERROR',
+      'INSTRUÇÃO': 'INSTRUCTION',
+      'ANOTADO': 'LOGGED',
+      'Oi, eu sou a *Mai*, a assistente virtual do AprendiZAP! 😊 Eu vou te ajudar a *estudar para a prova do Encceja*. Aqui no WhatsApp, você pode fazer _simulados_ e receber _Tutorias por Inteligência Artificial_ 📖': "Hi, I'm *Mai*, AprendiZAP's virtual assistant! 😊 I'll help you *study for the Encceja exam*. Here on WhatsApp, you can take _practice tests_ and receive _AI tutoring_ 📖",
+      'Faço entregas pelo iFood e quero terminar meu ensino médio!': 'I deliver for iFood and want to finish high school!',
+      'Minha loja está no iFood e quero terminar meu ensino médio!': 'My store is on iFood and I want to finish high school!',
+      'Para continuar, você precisa concordar com a nossa política de privacidade. Você concorda com nossa *política de privacidade*?': 'To continue, you need to agree to our privacy policy. Do you agree with our *privacy policy*?',
+      'Sim': 'Yes',
+      'Não': 'No',
+      'Se a resposta for "Não", a Mai reforça a importância e reenvia a pergunta — ninguém avança sem consentir.': 'If the answer is "No", Mai reinforces why it matters and sends the question again; no one moves forward without consenting.',
+      'Para começar, gostaria de confirmar algumas informações com você ✍️ Você já concluiu o ensino médio?': 'To start, I would like to confirm a few things with you ✍️ Have you already finished high school?',
+      'Você é um(a) entregador(a) parceiro(a) do iFood? 🛵': 'Are you an iFood courier partner? 🛵',
+      'Ok, já anotei tudo aqui ✍️ Para impulsionar seus estudos, você pode *fazer simulados* — 20 questões de múltipla escolha, 5 de cada eixo do Encceja — ou *fazer a tutoria por inteligência artificial* e tirar dúvidas sobre as matérias. O que você deseja fazer agora?': 'Ok, I have noted everything here ✍️ To boost your studies, you can *take practice tests* with 20 multiple-choice questions, 5 from each Encceja area, or *use AI tutoring* to ask questions about the subjects. What would you like to do now?',
+      'A partir daqui o entregador escolhe como quer estudar. Toque para ver cada caminho.': 'From here, the courier chooses how they want to study. Tap to see each path.',
+      'Fazer simulado': 'Take practice test',
+      'Tutoria por IA': 'AI tutoring',
+      'Ok! Antes de começar: se tiver dúvidas durante o simulado, é só clicar em *"Preciso de ajuda"* que eu te explico o conteúdo da questão. Vamos começar o *simulado* 😊': 'Ok! Before we begin: if you have questions during the practice test, just tap *"I need help"* and I will explain the content. Let’s start the *practice test* 😊',
+      '*Questão 1/20:* (pergunta do simulado). Escolha uma alternativa — ou toque em "Preciso de ajuda".': '*Question 1/20:* (practice test question). Choose an answer, or tap "I need help".',
+      'Letra A': 'Option A',
+      'Letra B': 'Option B',
+      'Letra C': 'Option C',
+      'Letra D': 'Option D',
+      'Preciso de ajuda': 'I need help',
+      '"Preciso de ajuda" abre a explicação do conteúdo sem tirar a pessoa de dentro do simulado.': '"I need help" opens the content explanation without taking the person out of the practice test.',
+      '(Feedback de *acerto* ou *erro* com a explicação do conteúdo da questão.) Vamos para a próxima questão.': '(*Correct* or *incorrect* feedback with an explanation of the question content.) Let’s move to the next question.',
+      'Continuar': 'Continue',
+      'Parabéns, você concluiu o seu simulado! 🎉 Você acertou XX das 20 questões. Lembrando que *é importante praticar para alcançar seus objetivos*. O que deseja fazer agora?': 'Congratulations, you finished your practice test! 🎉 You got XX out of 20 questions right. Remember that *practice is important to reach your goals*. What would you like to do now?',
+      'Fazer novo simulado': 'Take another practice test',
+      'Fazer tutoria': 'Start tutoring',
+      'Para fazer a *Tutoria* por *Inteligência Artificial*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_ 📖. Por exemplo: _"Mai, me explique o ciclo da água."_': 'To use *AI tutoring*, just *send me a question* _about the topic you want to learn_ 📖. For example: _"Mai, explain the water cycle to me."_',
+      'Como calculo o MMC de frações?': 'How do I calculate the LCM of fractions?',
+      'Certo, estou _revisando o conteúdo_ e já te respondo 📖': 'Sure, I am _reviewing the content_ and will answer you shortly 📖',
+      'Para testar seus conhecimentos sobre esse assunto, você pode fazer um *simulado* ✍️ Se ainda tiver dúvidas, é só me *enviar outra pergunta* aqui no chat.': 'To test your knowledge on this topic, you can take a *practice test* ✍️ If you still have questions, just *send me another question* here in the chat.',
+      'A *sua loja* ou a *loja em que você trabalha* está no *iFood*? 🏪': 'Is *your store* or the *store where you work* on *iFood*? 🏪',
+      'O caminho muda conforme a loja estar (ou não) no iFood. Toque para explorar cada um.': 'The path changes depending on whether the store is on iFood. Tap to explore each one.',
+      'Sim, está no iFood': 'Yes, it is on iFood',
+      'Não está no iFood': 'No, it is not on iFood',
+      'Qual é o *CNPJ* da loja? _O CNPJ tem 14 números e segue o padrão XX.XXX.XXX/0001-XX._': 'What is the store’s *CNPJ*? _A CNPJ has 14 numbers and follows the XX.XXX.XXX/0001-XX format._',
+      'Não consegui encontrar esse CNPJ que você digitou. Você sabe o *CNPJ* da loja?': 'I could not find the CNPJ you entered. Do you know the store’s *CNPJ*?',
+      '"Sim" reenvia a pergunta do CNPJ. "Não" não trava a pessoa: ela segue para os estudos mesmo assim.': '"Yes" sends the CNPJ question again. "No" does not block the person: they continue to study anyway.',
+      'Ok, já anotei tudo aqui ✍️ Os *simulados estarão disponíveis a partir do dia 31 de Março* 📅 Enquanto isso, você gostaria de testar a nossa *Tutoria* por *Inteligência Artificial*?': 'Ok, I have noted everything here ✍️ The *practice tests will be available starting March 31* 📅 In the meantime, would you like to try our *AI tutoring*?',
+      'Para fazer a *Tutoria*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_ 📖': 'To use *tutoring*, just *send me a question* _about the topic you want to learn_ 📖',
+      'Para fazer a *Tutoria*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_ 📖 Por exemplo: _"Mai, me explique o ciclo da água."_': 'To use *tutoring*, just *send me a question* _about the topic you want to learn_ 📖 For example: _"Mai, explain the water cycle to me."_',
+      'Existe uma *parceria entre o iFood e o AprendiZAP* para te ajudar a estudar. Pessoas *parceiras do iFood* têm *benefícios exclusivos* no "Meu Diploma do Ensino Médio". Você possui alguma *parceria com o iFood*?': 'There is a *partnership between iFood and AprendiZAP* to help you study. *iFood partners* have *exclusive benefits* in "Meu Diploma do Ensino Médio". Do you have any *partnership with iFood*?',
+      'A conversa segue por um caminho diferente conforme o vínculo. Toque para explorar cada um.': 'The conversation follows a different path depending on the connection. Tap to explore each one.',
+      'Sou entregador(a)': 'I am a courier',
+      'Minha loja está no iFood': 'My store is on iFood',
+      'Não tenho parceria': 'I do not have a partnership',
+      'Ok, já anotei tudo aqui ✍️': 'Ok, I have noted everything here ✍️',
+      'Os *simulados estarão disponíveis a partir do dia 31 de Março* 📅 Enquanto isso, você pode testar a nossa *Tutoria* por *Inteligência Artificial*. Você gostaria de testar?': 'The *practice tests will be available starting March 31* 📅 In the meantime, you can try our *AI tutoring*. Would you like to try it?',
+      'Para fazer a *Tutoria*, basta me *enviar uma pergunta* _sobre o assunto que você quer aprender_. Por exemplo: _"Mai, me explique o ciclo da água."_': 'To use *tutoring*, just *send me a question* _about the topic you want to learn_. For example: _"Mai, explain the water cycle to me."_',
+      '"Sim" reenvia a pergunta do CNPJ. "Não" não trava a pessoa: ela segue para a Tutoria mesmo assim.': '"Yes" sends the CNPJ question again. "No" does not block the person: they continue to tutoring anyway.',
+      'Sem problema! Enquanto isso, você já pode testar a nossa *Tutoria* por *Inteligência Artificial* e começar a se preparar 📖': 'No problem! In the meantime, you can already try our *AI tutoring* and start preparing 📖',
+      'Ok, já anotei tudo aqui ✍️ Mesmo sem parceria, você pode participar e estudar com a gente.': 'Ok, I have noted everything here ✍️ Even without a partnership, you can join and study with us.',
+      'Você pode testar a nossa *Tutoria* por *Inteligência Artificial* agora mesmo: basta me *enviar uma pergunta* sobre o que você quer aprender 📖': 'You can try our *AI tutoring* right now: just *send me a question* about what you want to learn 📖',
+    };
+    const flowT = (value) => lang === 'en' && typeof value === 'string' ? FLOW_TRANSLATIONS[value] || value : value;
+    const localizeFlow = (value) => {
+      if (typeof value === 'string') return flowT(value);
+      if (Array.isArray(value)) return value.map(localizeFlow);
+      if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([key, val]) => [key, localizeFlow(val)]));
+      return value;
+    };
+
+    const JOURNEYS = localizeFlow({
       entregadores: {
         id: 'entregadores', label: 'Entregadores',
         desc: 'O entregador parceiro confirma o vínculo e escolhe como estudar: simulados ou tutoria por IA.',
@@ -571,7 +672,7 @@ class Component extends DCLogic {
           }
         }
       },
-    };
+    });
 
     const keys = ['entregadores', 'restaurantes', 'semlink'];
     const activeJ = JOURNEYS[this.state.activeJourney];
@@ -592,7 +693,7 @@ class Component extends DCLogic {
             boxShadow: active ? `0 8px 28px ${j.color}35` : '0 1px 4px rgba(0,0,0,.05)',
           }
         },
-          h('span', { style: { fontFamily: 'Space Mono, monospace', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.14em', color: active ? 'rgba(255,255,255,.5)' : 'var(--ink-400)' } }, `Fluxo 0${idx + 1}`),
+          h('span', { style: { fontFamily: 'Space Mono, monospace', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.14em', color: active ? 'rgba(255,255,255,.5)' : 'var(--ink-400)' } }, `${flowT('Fluxo')} 0${idx + 1}`),
           h('span', { style: { fontFamily: 'DM Serif Display, serif', fontSize: 'clamp(18px,1.8vw,24px)', fontWeight: '400', letterSpacing: '-0.015em', lineHeight: '1.1', color: active ? '#fff' : 'var(--ink-900)', display: 'block' } }, j.label),
           h('span', { style: { fontFamily: 'Hanken Grotesk, sans-serif', fontSize: '13px', color: active ? 'rgba(255,255,255,.68)' : 'var(--ink-400)', lineHeight: '1.55', marginTop: '4px', display: 'block' } }, j.desc),
           h('div', { style: { display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: '6px' } },
@@ -723,8 +824,8 @@ class Component extends DCLogic {
     return {
       nav,
       jornadasSection,
-      lang: this.state.lang,
-      setLang: (id) => this.setState({ lang: id }),
+      lang,
+      setLang: (id) => { const nextLang = window.PortfolioI18n?.normalizeLang?.(id) || id; window.PortfolioI18n?.setLang?.(nextLang); this.setState({ lang: nextLang }); },
       sp1: 0, sp2: 1.1, sp3: 0.6,
     };
   }
