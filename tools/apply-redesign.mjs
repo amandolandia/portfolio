@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-vqm-sticky-mobile";
+const assetVersion = "20260804-marty-artifacts-mobile";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -403,6 +403,12 @@ for (const page of pages) {
       </div>
 `,
       "",
+    );
+  }
+  if (page.target === "marty/index.html") {
+    html = html.replace(
+      '<section style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">\n    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:44px">\n      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">\n        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">artefatos de design</p>',
+      '<section data-screen-label="Artefatos" style="padding:var(--section-y) var(--gutter);background:var(--ink-50)">\n    <div style="max-width:var(--container);margin:0 auto;display:flex;flex-direction:column;gap:44px">\n      <div class="ds-reveal" style="display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center">\n        <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-400);margin:0">artefatos de design</p>',
     );
   }
   mkdirSync(dirname(page.target), { recursive: true });

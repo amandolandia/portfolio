@@ -535,6 +535,40 @@ header.site-nav-shell nav a.is-active[style] svg {
     top: auto !important;
   }
 
+  section[data-screen-label="Artefatos"] > div[style] {
+    gap: 28px !important;
+  }
+
+  section[data-screen-label="Artefatos"] > div[style] > div:first-child {
+    position: relative !important;
+    z-index: 2 !important;
+  }
+
+  section[data-screen-label="Artefatos"] > div[style] > div:nth-child(2) {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  section[data-screen-label="Artefatos"] > div[style] > div:nth-child(2) > div[style] {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    transform: none !important;
+  }
+
+  section[data-screen-label="Artefatos"] > div[style] > div:nth-child(2) > div[style] > div:last-child {
+    max-height: 220px !important;
+    overflow: hidden !important;
+  }
+
   section[data-screen-label="Aprendizados"] > div[style] {
     flex-direction: column !important;
     gap: 28px !important;
