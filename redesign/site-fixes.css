@@ -50,6 +50,16 @@ header.site-nav-shell nav a.is-active[style] svg {
   opacity: 1 !important;
 }
 
+.case-hero-safe[style] {
+  margin-top: 0 !important;
+  padding-top: 128px !important;
+  min-height: calc(88vh + 28px) !important;
+}
+
+.case-hero-safe > div:last-child[style] {
+  padding-top: 12px;
+}
+
 @media (min-width: 721px) {
   header.site-nav-shell[style] {
     position: fixed !important;
@@ -199,6 +209,11 @@ header.site-nav-shell nav a.is-active[style] svg {
   header.site-nav-shell nav a[style]:hover,
   header.site-nav-shell nav a.is-active[style] {
     background: var(--color-primary-wash) !important;
+  }
+
+  .case-hero-safe[style] {
+    padding-top: 112px !important;
+    min-height: auto !important;
   }
 
   section[style],

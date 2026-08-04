@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-redesign-commit";
+const assetVersion = "20260804-case-hero-spacing";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -146,6 +146,17 @@ function patchCommon(html, { prefix, title, description, target }) {
   );
   html = relinkProjectCard(html, "Marty", "../marty/");
   html = relinkProjectCard(html, "Velocidade quase máxima", "../velocidade-quase-maxima/");
+
+  if (!isRoot && target !== "curriculo/index.html") {
+    html = html.replace(
+      '<section style="position:relative;padding:0 var(--gutter)',
+      '<section class="case-hero-safe" style="position:relative;padding:0 var(--gutter)',
+    );
+    html = html.replace(
+      '<section data-screen-label="Hero" style="position:relative;padding:0 var(--gutter)',
+      '<section data-screen-label="Hero" class="case-hero-safe" style="position:relative;padding:0 var(--gutter)',
+    );
+  }
 
   return html;
 }
