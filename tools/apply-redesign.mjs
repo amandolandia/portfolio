@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-projects-soft-bg-2";
+const assetVersion = "20260804-home-card-tokens";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -324,13 +324,14 @@ for (const page of pages) {
   }
   if (page.target === "index.html") {
     html = html.replace(
-      'style="border: 1px solid var(--border); border-radius: 28px; overflow: hidden; background: #fff; min-height: 340px; display: flex; position: relative; box-shadow: 0px 2px 6px 0px #0e15250f; transition: transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)" class="ds-reveal"',
-      'style="border: 1px solid var(--border); border-radius: 28px; overflow: hidden; background: #fff; min-height: 340px; display: flex; position: relative; box-shadow: 0px 2px 6px 0px #0e15250f; transition: transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)" class="ds-reveal project-card-featured-mobile"',
+      'style="border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: #fff; min-height: 340px; display: flex; position: relative; box-shadow: var(--shadow-sm); transition: transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)" class="ds-reveal"',
+      'style="border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: #fff; min-height: 340px; display: flex; position: relative; box-shadow: var(--shadow-sm); transition: transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)" class="ds-reveal project-card-featured-mobile"',
     );
     html = html.replace(
       'style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="ds-reveal"',
       'style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="ds-reveal project-card-grid-mobile"',
     );
+    html = html.replace("const h1 = makeHover('var(--shadow-xl)');", "const h1 = makeHover();");
     html = html.replace(
       'style="display:flex;align-items:center;gap:40px;padding:24px 32px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)"',
       'class="publication-card-mobile" style="display:flex;align-items:center;gap:40px;padding:24px 32px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)"',

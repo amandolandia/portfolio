@@ -138,7 +138,7 @@
       </div>
 
       <!-- featured: Mai — full-width dark, chat bubbles floating -->
-      <div onMouseEnter="{{ card1Enter }}" onMouseLeave="{{ card1Leave }}" style="border: 1px solid var(--border); border-radius: 28px; overflow: hidden; background: #fff; min-height: 340px; display: flex; position: relative; box-shadow: 0px 2px 6px 0px #0e15250f; transition: transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)" class="ds-reveal">
+      <div onMouseEnter="{{ card1Enter }}" onMouseLeave="{{ card1Leave }}" style="border: 1px solid var(--border); border-radius: var(--radius-xl); overflow: hidden; background: #fff; min-height: 340px; display: flex; position: relative; box-shadow: var(--shadow-sm); transition: transform var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)" class="ds-reveal">
 
         <!-- left: text -->
         <div style="flex:1.15;padding:44px 48px;display:flex;flex-direction:column;justify-content:flex-end;gap:20px;position:relative;z-index:1">
@@ -512,7 +512,7 @@ class Component extends DCLogic {
       return { enter, leave };
     };
 
-    const h1 = makeHover('var(--shadow-xl)');
+    const h1 = makeHover();
     const h2 = makeHover();
     const h3 = makeHover();
 
