@@ -288,14 +288,24 @@ header.site-nav-shell nav a.is-active[style] svg {
   }
 
   [style*="display:flex"][style*="gap:clamp"],
+  [style*="display: flex"][style*="gap: clamp"],
   [style*="display:flex"][style*="gap:48px"],
+  [style*="display: flex"][style*="gap: 48px"],
   [style*="display:flex"][style*="gap:80px"],
+  [style*="display: flex"][style*="gap: 80px"],
   [style*="display:flex"][style*="gap:clamp(32px"],
+  [style*="display: flex"][style*="gap: clamp(32px"],
   [style*="display:flex"][style*="gap:40px"],
+  [style*="display: flex"][style*="gap: 40px"],
   [style*="display:flex"][style*="gap:28px"],
+  [style*="display: flex"][style*="gap: 28px"],
   [style*="display:flex"][style*="gap:24px"][style*="justify-content:space-between"],
+  [style*="display: flex"][style*="gap: 24px"][style*="justify-content: space-between"],
   [style*="display:flex"][style*="gap:20px"][style*="align-items:flex-start"],
+  [style*="display: flex"][style*="gap: 20px"][style*="align-items: flex-start"],
   [style*="display:flex"][style*="gap:18px"][style*="align-items:flex-start"],
+  [style*="display: flex"][style*="gap: 18px"][style*="align-items: flex-start"],
+  [style*="display: flex"][style*="gap: 14px"][style*="align-items: flex-start"],
   [style*="display:flex"][style*="gap:14px"][style*="align-items:flex-start"] {
     flex-direction: column !important;
     align-items: stretch !important;
@@ -507,8 +517,22 @@ header.site-nav-shell nav a.is-active[style] svg {
     width: min(100%, 240px) !important;
   }
 
-  [style*="position:sticky"][style*="top:90px"] {
+  [style*="position:sticky"][style*="top:90px"],
+  [style*="position: sticky"][style*="top: 90px"] {
     position: static !important;
+  }
+
+  section[data-screen-label] > div[style*="display: flex"][style*="flex-wrap: wrap"],
+  section[data-screen-label] > div[style*="display:flex"][style*="flex-wrap:wrap"] {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 28px !important;
+  }
+
+  section[data-screen-label] > div[style] > div[style*="position: sticky"],
+  section[data-screen-label] > div[style] > div[style*="position:sticky"] {
+    position: static !important;
+    top: auto !important;
   }
 
   section[data-screen-label="Aprendizados"] > div[style] {

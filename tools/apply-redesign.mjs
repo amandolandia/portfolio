@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-vqm-learning-mobile";
+const assetVersion = "20260804-vqm-sticky-mobile";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
