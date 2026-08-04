@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const assetVersion = "20260804-projects-catalog";
+const assetVersion = "20260804-projects-polish";
 
 const linkedinUrl = "https://www.linkedin.com/in/amandagnascimento/";
 const behanceUrl = "https://www.behance.net/amandolandia";
@@ -92,7 +92,7 @@ function patchCommon(html, { prefix, title, description, target }) {
   html = html.replace('<html>', '<html lang="pt-BR">');
   html = html.replace(
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n<script src="./support.js"></script>',
-    `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<meta name="description" content="${description}">\n<link rel="icon" href="${prefix}/uploads/amandaprofile2.webp">\n<script src="${prefix}/support.js"></script>\n<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>`,
+    `<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${title}</title>\n<meta name="description" content="${description}">\n<link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">\n<script src="${prefix}/support.js"></script>\n<script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>`,
   );
   html = html.replaceAll("_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37", `${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37`);
   html = html.replace(
@@ -163,13 +163,15 @@ function patchCommon(html, { prefix, title, description, target }) {
 
 function navMarkup(prefix = "../") {
   const home = prefix === "./" ? "./" : "../";
+  const star = '<svg width="6" height="6" viewBox="0 0 24 24" fill="var(--color-accent)" aria-hidden="true" style="display:block;flex:none;opacity:0"><path d="M12 0c.9 6.4 4.6 10.1 12 12-7.4 1.9-11.1 5.6-12 12-.9-6.4-4.6-10.1-12-12C7.4 10.1 11.1 6.4 12 0Z"></path></svg>';
+  const item = (href, label) => `<a href="${href}" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">${star}${label}${star}</a>`;
   return `
       <div style="display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,26px);padding:0">
-        <a href="${home}" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">home</a>
-        <a href="./" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">projetos</a>
-        <a href="${home}#publicacoes" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">publicações</a>
-        <a href="${home}#sobre" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">sobre</a>
-        <a href="${home}#contato" style="padding:8px 14px;font-family:var(--font-sans);font-size:14px;font-weight:400;color:var(--ink-500);text-decoration:none;display:inline-flex;flex-direction:row;align-items:center;gap:6px;white-space:nowrap;transition:color var(--dur-base) var(--ease-out)">contato</a>
+        ${item(home, "home")}
+        ${item("./", "projetos")}
+        ${item(`${home}#publicacoes`, "publicações")}
+        ${item(`${home}#sobre`, "sobre")}
+        ${item(`${home}#contato`, "contato")}
       </div>`;
 }
 
@@ -222,7 +224,7 @@ function projectsCatalogPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projetos | Amanda Gomes</title>
 <meta name="description" content="Catálogo de projetos de Amanda Gomes em design de produto, interfaces conversacionais e experiência do usuário.">
-<link rel="icon" href="${prefix}/uploads/amandaprofile2.webp">
+<link rel="icon" href="${prefix}/favicon-star.svg" type="image/svg+xml">
 <script src="${prefix}/menu-scroll.js?v=${assetVersion}" defer></script>
 <link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/fonts/fonts.css">
 <link rel="stylesheet" href="${prefix}/_ds/design-system-c5558690-d213-4254-995e-7d565d69cb37/tokens/colors.css">
@@ -264,10 +266,10 @@ function projectsCatalogPage() {
   </header>
 
   <main>
-    <section class="projects-catalog-hero" style="position:relative;padding:0 var(--gutter) 72px;background:linear-gradient(140deg,#EAF0FF 0%,#F3F6FE 40%,#FDF4F0 100%);margin-top:0;padding-top:112px;display:flex;flex-direction:column;justify-content:center">
+    <section class="projects-catalog-hero" style="position:relative;padding:0 var(--gutter) 72px;background:linear-gradient(140deg,#F3F6FE 0%,#F7F8FC 52%,#FCF7F4 100%);margin-top:0;padding-top:112px;display:flex;flex-direction:column;justify-content:center">
       <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
-        <div style="position:absolute;top:-120px;right:-80px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 11%,transparent) 0%,transparent 65%)"></div>
-        <div style="position:absolute;bottom:-60px;left:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 9%,transparent) 0%,transparent 65%)"></div>
+        <div style="position:absolute;top:-140px;right:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-accent) 5%,transparent) 0%,transparent 65%)"></div>
+        <div style="position:absolute;bottom:-80px;left:-110px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--color-primary) 4%,transparent) 0%,transparent 65%)"></div>
       </div>
       <div style="max-width:var(--container);margin:0 auto;width:100%;position:relative;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center">
         <p style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--color-accent);margin:0">projetos</p>
