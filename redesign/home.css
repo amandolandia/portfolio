@@ -227,6 +227,10 @@ header.home-menu:not(.is-floating) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .home-chat-greeting,
   .home-chat-title,
   .home-chat-prompt {
