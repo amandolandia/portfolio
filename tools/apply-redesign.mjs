@@ -22,7 +22,6 @@ const pages = [
     title: "Amanda Gomes | Portfolio",
     description: "Portfolio de Amanda Gomes, com projetos, pesquisa e design de produtos digitais.",
     replacements: [
-      [/href="#"/, 'href="./"'],
       [/href="#projetos"/g, 'href="#projetos"'],
       [/href="#publicacoes"/g, 'href="#publicacoes"'],
       [/href="#sobre"/g, 'href="#sobre"'],
@@ -43,23 +42,6 @@ const pages = [
       [/contactTitle: 'Got a problem worth solving\?'/g, "contactTitle: 'Let\\'s talk?'"],
       [/contactSub: "That's my favourite kind\. Tell me about it\."/g, "contactSub: 'Tell me what you are working on.'"],
       [/contactSub: 'That is my favorite kind\. Tell me about it\.'/g, "contactSub: 'Tell me what you are working on.'"],
-      [/setLang: l => this\.setState\(\{ lang: l \}\),/g, `setLang: l => {
-        const nextLang = typeof l === 'string' ? l : l?.target?.value || l?.id || 'pt';
-        this._currentT = content[nextLang] || content.pt;
-        this._clearTypingTimers();
-        document.documentElement.lang = nextLang === 'en' ? 'en' : 'pt-BR';
-        this.setState({
-          lang: nextLang,
-          heroPhase: 4,
-          typed1: this._currentT.heroBubble1,
-          typed2a: this._currentT.heroStatementPt1,
-          typed2b: this._currentT.heroStatementPt2,
-        });
-      },`],
-      [/if \(prevState && prevState\.lang !== this\.state\.lang\) \{\n      this\._startTyping\(\);\n    \}/g, "if (prevState && prevState.lang !== this.state.lang) {\n      return;\n    }"],
-      [/typed1: this\.state\.typed1,/g, "typed1: phase >= 4 ? t.heroBubble1 : this.state.typed1,"],
-      [/typed2a: this\.state\.typed2a,/g, "typed2a: phase >= 4 ? t.heroStatementPt1 : this.state.typed2a,"],
-      [/typed2b: this\.state\.typed2b,/g, "typed2b: phase >= 4 ? t.heroStatementPt2 : this.state.typed2b,"],
     ],
   },
   {
@@ -350,7 +332,14 @@ ${cards}
 
 for (const page of pages) {
   let html = readFileSync(page.source, "utf8");
+  if (page.target === "index.html") {
+    html = html.replace('href="../redesign/home.css', 'href="redesign/home.css');
+    html = html.replace(/^.*(?:href="\.\.\/redesign\/site-fixes\.css|src="\.\.\/redesign\/menu-scroll\.js).*\n/gm, "");
+  }
   html = patchCommon(html, page);
+  if (page.target === "index.html") {
+    html = html.replace(`menu-scroll.js?v=${assetVersion}`, "menu-scroll.js?v=20261209");
+  }
   for (const [from, to] of page.replacements ?? []) {
     html = html.replace(from, to);
   }
@@ -363,10 +352,7 @@ for (const page of pages) {
       'style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="ds-reveal"',
       'style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="ds-reveal project-card-grid-mobile"',
     );
-    html = html.replace("state = { lang: 'pt',", "state = { lang: window.PortfolioI18n?.getInitialLang?.() || 'pt',");
     html = html.replace("const h1 = makeHover('var(--shadow-xl)');", "const h1 = makeHover();");
-    html = html.replace("const lang = this.state.lang || 'pt';", "const lang = this.state.lang || window.PortfolioI18n?.getInitialLang?.() || 'pt';");
-    html = html.replace("const nextLang = typeof l === 'string' ? l : l?.target?.value || l?.id || 'pt';", "const nextLang = window.PortfolioI18n?.normalizeLang?.(l) || 'pt';\n        window.PortfolioI18n?.setLang?.(nextLang);");
     html = html.replace(
       'style="display:flex;align-items:center;gap:40px;padding:24px 32px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)"',
       'class="publication-card-mobile" style="display:flex;align-items:center;gap:40px;padding:24px 32px;background:#fff;border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)"',

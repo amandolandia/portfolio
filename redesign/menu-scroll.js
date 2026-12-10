@@ -34,6 +34,7 @@
   const linkKey = (link) => {
     const text = link.textContent.trim().toLowerCase();
     const href = normalize(link.getAttribute("href") || "");
+    if (href.hash === "inicio") return "home";
     if (text.includes("projeto") || href.hash === "projetos" || href.path.includes("/mai/") || href.path.includes("/marty/") || href.path.includes("/velocidade-quase-maxima/")) return "projetos";
     if (text.includes("publica") || href.hash === "publicacoes") return "publicacoes";
     if (text.includes("sobre") || href.hash === "sobre" || href.path.includes("/curriculo/")) return "sobre";
@@ -42,20 +43,25 @@
     return "";
   };
 
+  const setMenuOpen = (header, button, open) => {
+    const english = document.documentElement.lang === "en";
+    header.classList.toggle("is-menu-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute("aria-label", english
+      ? (open ? "Close menu" : "Open menu")
+      : (open ? "Fechar menu" : "Abrir menu"));
+  };
+
   const ensureHamburger = (header) => {
     if (!header.querySelector("nav")) return;
     if (header.querySelector(".menu-toggle-redesign")) return;
     const button = document.createElement("button");
     button.className = "menu-toggle-redesign";
     button.type = "button";
-    button.setAttribute("aria-label", "Abrir menu");
-    button.setAttribute("aria-expanded", "false");
+    setMenuOpen(header, button, false);
     button.innerHTML = "<span></span><span></span><span></span>";
     button.addEventListener("click", () => {
-      const open = !header.classList.contains("is-menu-open");
-      header.classList.toggle("is-menu-open", open);
-      button.setAttribute("aria-expanded", String(open));
-      button.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+      setMenuOpen(header, button, !header.classList.contains("is-menu-open"));
     });
     header.insertBefore(button, header.firstChild);
   };
@@ -66,7 +72,7 @@
     const onProjectsPage = current.path.includes("/projetos/");
     const root = onHome ? "" : "../";
     const targets = {
-      home: onHome ? "./" : "../",
+      home: document.getElementById("inicio") ? "#inicio" : onHome ? "./" : "../",
       projetos: onProjectsPage ? "./" : `${root}#projetos`,
       publicacoes: `${root}#publicacoes`,
       sobre: `${root}#sobre`,
@@ -85,10 +91,8 @@
       if (!link.dataset.menuScrollBound) {
         link.dataset.menuScrollBound = "true";
         link.addEventListener("click", () => {
-          header.classList.remove("is-menu-open");
           const button = header.querySelector(".menu-toggle-redesign");
-          button?.setAttribute("aria-expanded", "false");
-          button?.setAttribute("aria-label", "Abrir menu");
+          if (button) setMenuOpen(header, button, false);
         });
       }
     });
@@ -111,6 +115,10 @@
       header.classList.toggle("is-floating", floating);
       ensureHamburger(header);
       syncActiveLinks(header);
+      const button = header.querySelector(".menu-toggle-redesign");
+      if (button && header.matches(".home-menu")) {
+        setMenuOpen(header, button, floating && header.classList.contains("is-menu-open"));
+      }
     });
     tagProjectCards();
   };
