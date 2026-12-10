@@ -338,7 +338,7 @@ for (const page of pages) {
   }
   html = patchCommon(html, page);
   if (page.target === "index.html") {
-    html = html.replace(`menu-scroll.js?v=${assetVersion}`, "menu-scroll.js?v=20261209");
+    html = html.replace(`menu-scroll.js?v=${assetVersion}`, "menu-scroll.js?v=20261210-section");
   }
   for (const [from, to] of page.replacements ?? []) {
     html = html.replace(from, to);

@@ -1,5 +1,6 @@
 (() => {
   const threshold = 48;
+  const sectionLine = 140;
   let observer;
   const sectionKeys = ["projetos", "publicacoes", "sobre", "contato"];
 
@@ -15,7 +16,20 @@
     }
   };
 
-  const pageKey = () => {
+  const homeSection = () => {
+    const contact = document.getElementById("contato");
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    if (contact && atBottom) return "contato";
+
+    return sectionKeys.findLast((key) => {
+      const section = document.getElementById(key);
+      return section && section.getBoundingClientRect().top <= sectionLine;
+    }) || "home";
+  };
+
+  const pageKey = (homeMenu) => {
+    if (homeMenu) return homeSection();
+
     const current = normalize(window.location.href);
     if (current.path.includes("/projetos/") || current.path.includes("/mai/") || current.path.includes("/marty/") || current.path.includes("/velocidade-quase-maxima/")) return "projetos";
     if (current.path.includes("/curriculo/")) return "sobre";
@@ -26,7 +40,7 @@
       const section = document.getElementById(key);
       if (!section) continue;
       const rect = section.getBoundingClientRect();
-      if (rect.top <= 140 && rect.bottom > 140) visible = key;
+      if (rect.top <= sectionLine && rect.bottom > sectionLine) visible = key;
     }
     return visible || "home";
   };
@@ -83,11 +97,15 @@
 
   const syncActiveLinks = (header) => {
     if (!header.querySelector("nav")) return;
-    const active = pageKey();
+    const homeMenu = header.matches(".home-menu");
+    const active = pageKey(homeMenu);
     header.querySelectorAll("nav a").forEach((link) => {
       const key = linkKey(link);
       normalizeNavHref(link, key);
-      link.classList.toggle("is-active", key === active);
+      const isActive = key === active;
+      link.classList.toggle("is-active", isActive);
+      if (homeMenu && isActive) link.setAttribute("aria-current", "location");
+      else if (homeMenu) link.removeAttribute("aria-current");
       if (!link.dataset.menuScrollBound) {
         link.dataset.menuScrollBound = "true";
         link.addEventListener("click", () => {
@@ -126,6 +144,7 @@
   const start = () => {
     update();
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
 
     observer = new MutationObserver(update);
     observer.observe(document.body, { childList: true, subtree: true });
